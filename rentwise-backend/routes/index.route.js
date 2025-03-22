@@ -2,10 +2,10 @@ const express = require("express");
 const router = express.Router();
 
 // ROUTERS
-const userRouter = require("./users.route.js");
+const authRouter = require("./auth.route.js");
 
 // ROUTES USES
-router.use("/users", userRouter);
+router.use("/auth", authRouter);
 
 
 module.exports = router;
