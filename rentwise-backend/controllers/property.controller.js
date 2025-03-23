@@ -1,0 +1,315 @@
+const propertyModel = require("../models/property.model");
+const userModel = require("../models/user.model");
+const { StatusCodes } = require("http-status-codes");
+
+const createProperty = async (req, res) => {
+  try {
+    const {
+      title,
+      description,
+      type,
+      price,
+      securityDeposit,
+      area,
+      numBedrooms,
+      numBathrooms,
+      numHallways,
+      location,
+      amenities,
+      bannerImage,
+      images,
+      negotiable,
+    } = req.body;
+
+    if (
+      !title ||
+      !description ||
+      !type ||
+      !price ||
+      !location ||
+      !images ||
+      !bannerImage ||
+      !amenities ||
+      !negotiable ||
+      !area
+    ) {
+      return res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ error: "Please fill in all fields" });
+    }
+
+    const user = req.user;
+
+    if (!user) {
+      return res
+        .status(StatusCodes.UNAUTHORIZED)
+        .json({ error: "Access denied. No token provided" });
+    }
+
+    console.log(user);
+    const property = await new propertyModel({
+      title,
+      description,
+      type,
+      price,
+      securityDeposit,
+      area,
+      numBedrooms,
+      numBathrooms,
+      numHallways,
+      location,
+      images,
+      amenities,
+      bannerImage,
+      negotiable,
+      landlord: user.id,
+    }).save();
+
+    return res.status(StatusCodes.CREATED).json({
+      success: true,
+      message: "Property created successfully",
+      data: property,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Property not created",
+      error: error.message,
+    });
+  }
+};
+
+const updatePropertyById = async (req, res) => {
+  try {
+    const {
+      title,
+      description,
+      type,
+      price,
+      securityDeposit,
+      area,
+      numBedrooms,
+      numBathrooms,
+      numHallways,
+      location,
+      amenities,
+      images,
+      negotiable,
+      availability
+    } = req.body;
+
+    const user = req.user;
+
+    if (!user) {
+      return res
+        .status(StatusCodes.UNAUTHORIZED)
+        .json({ error: "Access denied. No token provided" });
+    }
+
+    const property = await propertyModel.findByIdAndUpdate(req.params.id, {
+      title,
+      description,
+      type,
+      price,
+      securityDeposit,
+      location,
+      images,
+      amenities,
+      negotiable,
+      area,
+      numBedrooms,
+      numBathrooms,
+      numHallways,
+      availability,
+      negotiable,
+      landlord: user._id,
+    });
+    return res.status(StatusCodes.CREATED).json({
+      success: true,
+      message: "Property updated successfully",
+      data: property,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Property not updated",
+      error: error.message,
+    });
+  }
+};
+
+// Validation still left
+const deletePropertyById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!id) {
+      return res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ error: "Please provide property id" });
+    }
+
+    const property = await propertyModel.findByIdAndDelete(id);
+
+    if (!property) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Property not found" });
+    }
+
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Property deleted successfully",
+      data: property,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Property not deleted",
+      error: error.message,
+    });
+  }
+};
+
+const getMyProperties = async (req, res) => {
+  try {
+    const user = req.user;
+
+    if (!user) {
+      return res
+        .status(StatusCodes.UNAUTHORIZED)
+        .json({ error: "Access denied. No token provided" });
+    }
+
+    const properties = await propertyModel.find({ landlord: user.id });
+
+    if (!properties) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Properties not found" });
+    }
+
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Properties found",
+      data: properties,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Properties not found",
+      error: error.message,
+    });
+  }
+};
+
+const getPropertiesByLandlordId = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!id) {
+      return res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ error: "Please provide landlord id" });
+    }
+
+    const properties = await propertyModel.find({ landlord: id });
+
+    if (!properties) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Properties not found" });
+    }
+
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Properties found",
+      data: properties,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Properties not found",
+      error: error.message,
+    });
+  }
+};
+
+const getProperties = async (req, res) => {
+  try {
+    const properties = await propertyModel.find({ availability: true });
+
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Properties found",
+      data: properties,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Properties not found",
+      error: error.message,
+    });
+  }
+};
+
+const getAllProperties = async (req, res) => {
+  try {
+    const properties = await propertyModel.find();
+
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Properties found",
+      data: properties,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Properties not found",
+      error: error.message,
+    });
+  }
+};
+
+const getPropertyById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    if (!id) {
+      return res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ error: "Please provide property id" });
+    }
+
+    const property = await propertyModel.findById(id);
+
+    if (!property) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Property not found" });
+    }
+
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Property found",
+      data: property,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Property not found",
+      error: error.message,
+    });
+  }
+};
+
+module.exports = {
+  createProperty,
+  getProperties,
+  getPropertyById,
+  getAllProperties,
+  getMyProperties,
+  getPropertiesByLandlordId,
+  updatePropertyById,
+  deletePropertyById,
+};
