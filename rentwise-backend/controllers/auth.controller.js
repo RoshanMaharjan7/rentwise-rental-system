@@ -3,9 +3,8 @@ const bcrypt = require("bcrypt");
 const { StatusCodes } = require("http-status-codes");
 const { generateOTP, generateToken } = require("../utils/auth.utils");
 const { sentEmail } = require("../utils/mailTranspoter");
-
+const { FRONTEND_URL } = require("../config/main.config");
 const sendOTPEmail = async (email, username, OTP) => {
-
   const boilerPlate = `<!DOCTYPE html>
 <html>
 <head>
@@ -68,12 +67,91 @@ const sendOTPEmail = async (email, username, OTP) => {
 `;
 
   await sentEmail(email, boilerPlate, "OTP Verification", null, null);
-}
+};
+
+const sendForgotPasswordEmail = async (email, username, OTP) => {
+  const redirectUrl = `${FRONTEND_URL}/auth/reset-password?email=${email}&otp=${OTP}`;
+
+  const boilerPlate = `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reset Your Password</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f9f9f9;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 100%;
+            max-width: 600px;
+            margin: 40px auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #555;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        .link {
+            margin: 20px 0;
+        }
+        .link a {
+            display: inline-block;
+            font-size: 16px;
+            color: #ffffff;
+            background: #457b9d;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background 0.3s ease;
+        }
+        .link a:hover {
+            background: #457b9d;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #777;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Password Reset Request</h2>
+        <p>Hello <strong>${username}</strong>,</p>
+        <p>We received a request to reset your password. Click the button below to reset your password:</p>
+        <div class="link">
+            <a href="${redirectUrl}">Reset Password</a>
+        </div>
+        <p>If you didn't request this, please ignore this email.</p>
+        <p>This link will expire in 10 minutes.</p>
+        <p>If you need any assistance, feel free to contact our support team.</p>
+        <p class="footer">Best Regards,<br><strong>RentWise Team</strong></p>
+    </div>
+</body>
+</html>
+
+  `;
+
+  await sentEmail(email, boilerPlate, "Reset Your Password", null, null);
+};
 
 const register = async (req, res) => {
   try {
     const { username, email, phone, password } = req.body;
-
 
     if (!username || !email || !phone || !password) {
       return res
@@ -104,11 +182,14 @@ const register = async (req, res) => {
 
     await sendOTPEmail(email, username, OTP);
 
-    return res.status(StatusCodes.CREATED).json({ data: savedUser });
-  } catch (error) {
     return res
-      .status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json({ error: error.message });
+      .status(StatusCodes.CREATED)
+      .json({ success: true, data: savedUser });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      error: error.message,
+    });
   }
 };
 
@@ -135,11 +216,13 @@ const verifyOTP = async (req, res) => {
       isVerified: true,
     });
 
-    return res.status(StatusCodes.OK).json({ message: "User verified" });
+    return res
+      .status(StatusCodes.OK)
+      .json({ success: true, message: "User verified" });
   } catch (error) {
     res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json({ error: error.message });
+      .json({ success: false, error: error.message });
   }
 };
 
@@ -171,11 +254,85 @@ const resendOTP = async (req, res) => {
 
     await userModel.findByIdAndUpdate(userFound._id, { OTP });
 
-    return res.status(StatusCodes.OK).json({ message: "OTP resent" });
+    await sendOTPEmail(email, userFound.username, OTP);
+
+    return res
+      .status(StatusCodes.OK)
+      .json({ success: true, message: "OTP resent" });
   } catch (error) {
     res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json({ error: error.message });
+      .json({ success: false, error: error.message });
+  }
+};
+
+const forgotPassword = async (req, res) => {
+  try {
+    const { email } = req.body;
+
+    if (!email) {
+      return res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ error: "Please fill in all fields" });
+    }
+
+    const userFound = await userModel.findOne({ email });
+
+    if (!userFound) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "User not found" });
+    }
+
+    const OTP = generateOTP();
+
+    await userModel.findByIdAndUpdate(userFound._id, { OTP });
+
+    await sendForgotPasswordEmail(email, userFound.username, OTP);
+
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Reset Password Email sent successfully",
+    });
+  } catch (error) {
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ success: false, error: error.message });
+  }
+};
+
+const resetPassword = async (req, res) => {
+  try {
+    const { email, OTP, password } = req.body;
+
+    if (!email || !OTP || !password) {
+      return res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ error: "Please fill in all fields" });
+    }
+
+    const userFound = await userModel.findOne({ email, OTP });
+
+    if (!userFound) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "User not found" });
+    }
+
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    await userModel.findByIdAndUpdate(userFound._id, {
+      password: hashedPassword,
+    });
+
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Password reset successfully",
+    });
+  } catch (error) {
+    res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ success: false, error: error.message });
   }
 };
 
@@ -213,11 +370,13 @@ const login = async (req, res) => {
 
     const token = generateToken({ email: userFound.email, id: userFound._id });
 
-    return res.status(StatusCodes.OK).json({ data: userFound, token });
+    return res
+      .status(StatusCodes.OK)
+      .json({ success: true, data: userFound, token });
   } catch (error) {
     return res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
-      .json({ error: error.message });
+      .json({ success: false, error: error.message });
   }
 };
 
@@ -226,4 +385,6 @@ module.exports = {
   verifyOTP,
   resendOTP,
   login,
+  forgotPassword,
+  resetPassword,
 };
