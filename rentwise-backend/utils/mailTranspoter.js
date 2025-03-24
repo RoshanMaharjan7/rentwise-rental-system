@@ -1,6 +1,7 @@
 const nodemailer = require('nodemailer');
 const { StatusCodes } = require('http-status-codes');
 
+// Mailer Config
 const mailerConfig = {
     host: 'smtp.gmail.com',
     port: 587,
@@ -11,6 +12,7 @@ const mailerConfig = {
     },
 };
 
+// Send Email
 const sentEmail = async (email, boilerPlate, subject, cc, bcc) => {
     try {
 
@@ -40,8 +42,10 @@ const sentEmail = async (email, boilerPlate, subject, cc, bcc) => {
     }
 };
 
+// Generate Pin
 const generatePin = () => {
     return Math.floor(100000 + Math.random() * 900000);
 };
 
+// Export Mail Transporter
 module.exports = { sentEmail, generatePin };
