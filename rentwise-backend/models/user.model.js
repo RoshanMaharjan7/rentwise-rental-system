@@ -1,5 +1,6 @@
 const mongoose = require("mongoose");
 
+// User Schema
 const userSchema = new mongoose.Schema(
   {
     username: {
@@ -35,6 +36,7 @@ const userSchema = new mongoose.Schema(
   { timestamps: true }
 );
 
+// Transform User Object
 userSchema.set("toJSON", {
   transform: (document, returnedObject) => {
     delete returnedObject.password;
@@ -42,6 +44,7 @@ userSchema.set("toJSON", {
   },
 });
 
+// Transform User Object
 userSchema.set("toObject", {
   transform: (document, returnedObject) => {
     delete returnedObject.password;
@@ -49,4 +52,5 @@ userSchema.set("toObject", {
   },
 });
 
+// Export User Model
 module.exports = mongoose.model("User", userSchema);

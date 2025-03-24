@@ -4,6 +4,10 @@ const { StatusCodes } = require("http-status-codes");
 const { generateOTP, generateToken } = require("../utils/auth.utils");
 const { sentEmail } = require("../utils/mailTranspoter");
 const { FRONTEND_URL } = require("../config/main.config");
+
+// Auth Controller
+
+// Send OTP Email
 const sendOTPEmail = async (email, username, OTP) => {
   const boilerPlate = `<!DOCTYPE html>
 <html>
@@ -69,6 +73,7 @@ const sendOTPEmail = async (email, username, OTP) => {
   await sentEmail(email, boilerPlate, "OTP Verification", null, null);
 };
 
+// Send Forgot Password Email
 const sendForgotPasswordEmail = async (email, username, OTP) => {
   const redirectUrl = `${FRONTEND_URL}/auth/reset-password?email=${email}&otp=${OTP}`;
 
@@ -149,6 +154,7 @@ const sendForgotPasswordEmail = async (email, username, OTP) => {
   await sentEmail(email, boilerPlate, "Reset Your Password", null, null);
 };
 
+// Register User
 const register = async (req, res) => {
   try {
     const { username, email, phone, password } = req.body;
@@ -193,6 +199,7 @@ const register = async (req, res) => {
   }
 };
 
+// Verify OTP
 const verifyOTP = async (req, res) => {
   try {
     const { email, OTP } = req.body;
@@ -226,6 +233,7 @@ const verifyOTP = async (req, res) => {
   }
 };
 
+// Resend OTP
 const resendOTP = async (req, res) => {
   try {
     const { email } = req.body;
@@ -266,6 +274,7 @@ const resendOTP = async (req, res) => {
   }
 };
 
+// Forgot Password
 const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
@@ -301,6 +310,7 @@ const forgotPassword = async (req, res) => {
   }
 };
 
+// Reset Password
 const resetPassword = async (req, res) => {
   try {
     const { email, OTP, password } = req.body;
@@ -336,6 +346,7 @@ const resetPassword = async (req, res) => {
   }
 };
 
+// Login User
 const login = async (req, res) => {
   try {
     const { email, password } = req.body;

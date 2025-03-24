@@ -2,6 +2,7 @@ const jwt = require("jsonwebtoken");
 const { JWT_SECRET } = require("../config/main.config");
 const { StatusCodes } = require("http-status-codes");
 
+// Authenticate User
 const authenicate = async (req, res, next) => {
   const authHeader = req.header("Authorization");
 
@@ -31,4 +32,5 @@ const authenicate = async (req, res, next) => {
   }
 };
 
+// Export Authenticate
 module.exports = authenicate;
