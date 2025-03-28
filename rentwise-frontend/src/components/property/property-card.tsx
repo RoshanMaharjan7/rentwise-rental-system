@@ -21,17 +21,17 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
     return (
       <Card key={property.id} className="overflow-hidden p-0 gap-y-0 ">
         <CardHeader className="p-0 ">
-          <Link href={`/properties/${property.id}`}>
+          <Link href={`/properties/${property._id}`}>
             <div className="aspect-video overflow-hidden">
               <img
-                src={"https://images.ctfassets.net/pg6xj64qk0kh/2r4QaBLvhQFH1mPGljSdR9/39b737d93854060282f6b4a9b9893202/camden-paces-apartments-buckhead-ga-terraces-living-room-with-den_1.jpg"}
+                src={property.bannerImage || ""}
                 alt={property.title}
                 className="h-full w-full object-cover transition-transform hover:scale-105"
               />
             </div>
           </Link>
         </CardHeader>
-        <CardContent className="p-4">
+        <CardContent className="p-4 pt-2">
           <div className="flex items-center justify-between">
             <Badge
               variant={property.featured ? "default" : "outline"}
@@ -41,22 +41,22 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
             </Badge>
             <span className="text-lg font-bold text-primary">${property.price}/mo</span>
           </div>
-          <Link href={`/properties/${property.id}`}>
+          <Link href={`/properties/${property._id}`}>
             <CardTitle className="mt-2 text-lg hover:underline">{property.title}</CardTitle>
           </Link>
           <div className="mt-1 flex items-center text-sm text-muted-foreground">
             <MapPin className="mr-1 h-3 w-3" />
-            {property.address}
+            {property.location}
           </div>
           <div className="mt-3 flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
               <div className="flex items-center">
                 <Home className="mr-1 h-3 w-3" />
-                {property.bedrooms} {property.bedrooms === 1 ? "bed" : "beds"}
+                {property.numBedrooms} {property.numBedrooms === 1 ? "bed" : "beds"}
               </div>
               <div className="flex items-center">
                 <Building className="mr-1 h-3 w-3" />
-                {property.bathrooms} {property.bathrooms === 1 ? "bath" : "baths"}
+                {property.numBathrooms} {property.numBathrooms === 1 ? "bath" : "baths"}
               </div>
               <div>{property.area} ft²</div>
             </div>
@@ -64,7 +64,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
         </CardContent>
         <CardFooter className="p-4 pt-0">
           <Button asChild className="w-full">
-            <Link href={`/properties/${property.id}`}>View Details</Link>
+            <Link href={`/properties/${property._id}`}>View Details</Link>
           </Button>
         </CardFooter>
       </Card>
@@ -74,14 +74,14 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
     return (
       <Card key={property.id} className="overflow-hidden p-0 gap-x-0">
         <div className="flex flex-col sm:flex-row">
-          <div className="sm:w-1/3">
-            <Link href={`/properties/${property.id}`}>
+          <div className="sm:w-1/3 ">
+            <Link href={`/properties/${property._id}`}>
               <div className="aspect-video sm:aspect-square overflow-hidden">
                 <img
                 //   src={property.images[0] || "/placeholder.svg"}
-                  src={"https://images.ctfassets.net/pg6xj64qk0kh/2r4QaBLvhQFH1mPGljSdR9/39b737d93854060282f6b4a9b9893202/camden-paces-apartments-buckhead-ga-terraces-living-room-with-den_1.jpg"}
+                  src={property.bannerImage || ""}
                   alt={property.title}
-                  className="h-full w-full object-cover transition-transform hover:scale-105"
+                  className="h-full  w-full object-cover transition-transform hover:scale-105"
                 />
               </div>
             </Link>
@@ -93,29 +93,29 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
               </Badge>
               <span className="text-lg font-bold text-primary">${property.price}/mo</span>
             </div>
-            <Link href={`/properties/${property.id}`}>
+            <Link href={`/properties/${property._id}`}>
               <CardTitle className="mt-2 text-lg hover:underline">{property.title}</CardTitle>
             </Link>
             <div className="mt-1 flex items-center text-sm text-muted-foreground">
               <MapPin className="mr-1 h-3 w-3" />
-              {property.address}
+              {property.location}
             </div>
             <p className="mt-2 line-clamp-2 text-muted-foreground">{property.description}</p>
             <div className="mt-3 flex items-center gap-4 text-sm">
               <div className="flex items-center">
                 <Home className="mr-1 h-3 w-3" />
-                {property.bedrooms} {property.bedrooms === 1 ? "bed" : "beds"}
+                {property.numBedrooms} {property.numBedrooms === 1 ? "bed" : "beds"}
               </div>
               <div className="flex items-center">
                 <Building className="mr-1 h-3 w-3" />
-                {property.bathrooms} {property.bathrooms === 1 ? "bath" : "baths"}
+                {property.numBathrooms} {property.numBathrooms === 1 ? "bath" : "baths"}
               </div>
               <div>{property.area} ft²</div>
             </div>
             <div className="mt-4 flex items-center gap-2">
               {property.amenities.slice(0, 3).map((amenity: string) => (
                 <Badge key={amenity} variant="outline" className="text-xs">
-                  {amenitiesOptions.find((a) => a.id === amenity)?.label}
+                {amenity}
                 </Badge>
               ))}
               {property.amenities.length > 3 && (
@@ -124,9 +124,9 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
                 </Badge>
               )}
             </div>
-            <div className="mt-auto pt-4">
+            <div className="mt-auto">
               <Button asChild>
-                <Link href={`/properties/${property.id}`}>View Details</Link>
+                <Link href={`/properties/${property._id}`}>View Details</Link>
               </Button>
             </div>
           </div>

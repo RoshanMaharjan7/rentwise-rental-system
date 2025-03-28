@@ -1,0 +1,15 @@
+import API from "../axiosInstance";
+import { useQuery } from "@tanstack/react-query";
+import { Filters } from "@/components/property/SearchFilters";
+
+export const useGetProperties = ({ filters }: { filters: Filters }) => {
+  return useQuery({
+    queryKey: ["properties", filters],
+    queryFn: async () => {
+      const response = await API.get(
+        `/properties?search=${filters.searchTerm}&minPrice=${filters.minPrice}&maxPrice=${filters.maxPrice}&location=${filters.location}&propertyType=${filters.propertyType}&bedrooms=${filters.bedrooms}&bathrooms=${filters.bathrooms}`
+      );
+      return response.data;
+    },
+  });
+};

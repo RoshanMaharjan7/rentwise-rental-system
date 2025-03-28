@@ -5,6 +5,8 @@ import React, { Suspense, useEffect, useState } from "react";
 import SearchFilters, { Filters } from "@/components/property/SearchFilters";
 import PropertyList from "@/components/property/property-list";
 import SearchSection from "@/components/property/SearchSection";
+import { useGetProperties } from "@/services/api/propertyApi";
+
 const mockProperties = [
     {
       id: 1,
@@ -70,13 +72,19 @@ const PropertyPage = () => {
     });
   }, [searchParams]);
 
+
+  const { data: properties, isLoading, error } = useGetProperties({ filters });
+
+  useEffect(() => {
+    console.log("properties", properties);
+  }, [properties]);
+
   return (
     <main className="max-w-[1400px] px-4 sm:px-8 py-8 mx-auto font-poppins">
       <SearchSection filters={filters} setFilters={setFilters} />
-
       <section className="flex flex-col lg:flex-row gap-6 py-10">
         <SearchFilters filters={filters} setFilters={setFilters} />
-        <PropertyList properties={mockProperties} sortOption={sortOption} setSortOption={setSortOption} />
+        <PropertyList properties={properties?.data || []} sortOption={sortOption} setSortOption={setSortOption} />
       </section>
     </main>
   );
