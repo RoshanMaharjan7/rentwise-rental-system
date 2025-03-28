@@ -14,7 +14,9 @@ const amenitiesOptions = [
   { id: "security", label: "Security" },
 ]
 
+// PropertyCard component
 export function PropertyCard({ property, viewMode = "grid" }: { property: any, viewMode: "grid" | "list" }) {
+  // Render grid view
   if (viewMode === "grid") {
     return (
       <Card key={property.id} className="overflow-hidden p-0 gap-y-0 ">
@@ -68,6 +70,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
       </Card>
     )
   } else {
+    // Render list view
     return (
       <Card key={property.id} className="overflow-hidden p-0 gap-x-0">
         <div className="flex flex-col sm:flex-row">

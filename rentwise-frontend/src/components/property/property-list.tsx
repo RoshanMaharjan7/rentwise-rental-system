@@ -13,6 +13,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { PropertyCard } from "@/components/property/property-card";
 
+// PropertyList component
 const PropertyList = ({
   properties,
   sortOption,
@@ -22,8 +23,10 @@ const PropertyList = ({
   sortOption: string;
   setSortOption: (sortOption: string) => void;
 }) => {
+  // State for view mode
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
 
+  // Reset filters
   const resetFilters = () => {
     // Implement your reset filters logic here
     console.log("Resetting filters");
