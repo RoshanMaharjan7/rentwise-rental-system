@@ -21,6 +21,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
 
+// BookingCard component is used to display the booking card on the detail page
 export function BookingCard({ property }: { property: any }) {
   const [isBookingDialogOpen, setIsBookingDialogOpen] = useState(false)
   const [isSubmitting, setIsSubmitting] = useState(false)

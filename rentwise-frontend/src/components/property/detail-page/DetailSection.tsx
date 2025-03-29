@@ -4,7 +4,10 @@ import { useGetPropertyById } from "@/services/api/propertyApi";
 import React from "react";
 import { ImageGallery } from "./image-gallery";
 import { BookingCard } from "./booking-card";
+import LandlordInfo from "./landlord-info";
+import PropertyInfo from "./property-info";
 
+// DetailSection component is used to display the property details on the detail page
 const DetailSection = ({ propertyId }: { propertyId: string }) => {
   const { data: property, isLoading, error } = useGetPropertyById(propertyId);
 
@@ -18,10 +21,13 @@ const DetailSection = ({ propertyId }: { propertyId: string }) => {
           images={property?.data?.images}
           title={property?.data?.title}
         />
+
+        <PropertyInfo property={property?.data} />
       </div>
 
       <div className="space-y-6">
         <BookingCard property={property?.data} />
+        <LandlordInfo landlord={property?.data?.landlord} />
       </div>
     </section>
   );

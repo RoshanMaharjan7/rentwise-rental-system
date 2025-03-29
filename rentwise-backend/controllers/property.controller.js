@@ -281,7 +281,7 @@ const getPropertyById = async (req, res) => {
         .json({ error: "Please provide property id" });
     }
 
-    const property = await propertyModel.findById(id);
+    const property = await propertyModel.findById(id).populate("landlord");
 
     if (!property) {
       return res

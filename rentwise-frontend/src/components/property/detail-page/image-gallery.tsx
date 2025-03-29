@@ -5,7 +5,10 @@ import { ChevronLeft, ChevronRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 
+// ImageGallery component is used to display the image gallery on the detail page
 export function ImageGallery({ images, title }: { images: string[], title: string }) {
+
+  // State to store the active image index
   const [activeImageIndex, setActiveImageIndex] = useState(0)
 
   // Navigate to previous image
