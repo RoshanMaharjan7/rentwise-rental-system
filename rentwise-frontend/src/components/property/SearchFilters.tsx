@@ -366,7 +366,7 @@ const SearchFilters = ({
               >
                 Reset
               </Button>
-              <Button className="flex-1" onClick={applyFilters}>
+              <Button className="flex-1 " onClick={applyFilters}>
                 Apply Filters
               </Button>
             </div>

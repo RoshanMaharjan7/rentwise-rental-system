@@ -13,3 +13,14 @@ export const useGetProperties = ({ filters }: { filters: Filters }) => {
     },
   });
 };
+
+
+export const useGetPropertyById = (id: string) => {
+  return useQuery({
+    queryKey: ["property", id],
+    queryFn: async () => {
+      const response = await API.get(`/properties/${id}`);
+      return response.data;
+    },
+  });
+};

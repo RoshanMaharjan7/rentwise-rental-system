@@ -103,7 +103,7 @@ const PropertyList = ({
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {properties.map((property: any) => (
             <PropertyCard
-              key={property.id}
+              key={property._id}
               property={property}
               viewMode="grid"
             />
@@ -113,7 +113,7 @@ const PropertyList = ({
         <div className="space-y-4">
           {properties.map((property: any) => (
             <PropertyCard
-              key={property.id}
+              key={property._id}
               property={property}
               viewMode="list"
             />

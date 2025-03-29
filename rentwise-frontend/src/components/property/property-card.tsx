@@ -63,7 +63,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
           </div>
         </CardContent>
         <CardFooter className="p-4 pt-0">
-          <Button asChild className="w-full">
+          <Button asChild className="w-full bg-gradient-to-r from-theme to-[#51A7DC]">
             <Link href={`/properties/${property._id}`}>View Details</Link>
           </Button>
         </CardFooter>
@@ -125,7 +125,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
               )}
             </div>
             <div className="mt-auto">
-              <Button asChild>
+              <Button asChild className="px-8 bg-gradient-to-r from-theme to-[#51A7DC]">
                 <Link href={`/properties/${property._id}`}>View Details</Link>
               </Button>
             </div>
