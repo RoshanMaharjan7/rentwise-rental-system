@@ -3,9 +3,18 @@ import { Check, Clock, MessageSquare, User } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
+import Link from "next/link";
 
 // LandlordInfo component is used to display the landlord information on the detail page
-const LandlordInfo = ({ landlord }: { landlord: any }) => {
+const LandlordInfo = ({ landlord, propertyTitle }: { landlord: any, propertyTitle: string }) => {
+
+  // Function to encode the property title for the email subject
+  const handleEmailLandlord = () => {
+    const email = landlord.email;
+    const subject = `${propertyTitle} - Inquiry`;
+    const mailtoUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&subject=${encodeURIComponent(subject)}`;
+    window.open(mailtoUrl, '_blank');
+  }
 
   return (
     <Card>
@@ -32,7 +41,9 @@ const LandlordInfo = ({ landlord }: { landlord: any }) => {
           </div>
         </div>
         <Separator />
-        <Button variant="outline" className="w-full">
+
+        
+        <Button variant="outline" className="w-full" onClick={handleEmailLandlord}>
           <MessageSquare className="mr-2 h-4 w-4" />
           Contact Landlord
         </Button>
