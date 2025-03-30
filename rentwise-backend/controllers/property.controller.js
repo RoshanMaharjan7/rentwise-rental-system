@@ -236,6 +236,8 @@ const getPropertiesByLandlordId = async (req, res) => {
 
 const getProperties = async (req, res) => {
   try {
+
+    // get query params
     let {
       search,
       page,
@@ -249,15 +251,19 @@ const getProperties = async (req, res) => {
       location,
     } = req.query;
 
+    // if page or limit is not a number, set to 1 or 10 respectively
     page = isNaN(Number(page)) ? 1 : Number(page);
     limit = isNaN(Number(limit)) ? 10 : Number(limit);
 
+    // get total properties
     const totalProperties = await propertyModel.countDocuments({
       availability: true,
     });
 
+    // get total pages
     const totalPages = Math.ceil(totalProperties / limit);
 
+    // if page is greater than total pages, return bad request
     if (page > totalPages) {
       return res.status(StatusCodes.BAD_REQUEST).json({
         success: false,
@@ -266,24 +272,40 @@ const getProperties = async (req, res) => {
       });
     }
 
+    // get filters
     let filters = { availability: true };
 
+    // if search is provided, add to filters
     if (search) {
-      filters.title = { $regex: search, $options: "i" };
+      filters.$or = [
+        { title: { $regex: search, $options: "i" } },
+        { location: { $regex: search, $options: "i" } },
+      ];
     }
 
-    if (minPrice) {
-      filters.price = { $gte: minPrice };
+    // if location is provided, add to filters
+    if (location) {
+      filters.location = { $regex: location, $options: "i" };
     }
 
-    if (maxPrice) {
-      filters.price = { $lte: maxPrice };
+    // if minPrice and maxPrice are provided, add to filters
+    if (minPrice && maxPrice) {
+      filters.price = { $gte: minPrice, $lte: maxPrice };
+    } else {
+      if (minPrice) {
+        filters.price = { $gte: minPrice };
+      }
+
+      if (maxPrice) {
+        filters.price = { $lte: maxPrice };
+      }
     }
 
     if (propertyType) {
       filters.type = propertyType;
     }
 
+    // if bedrooms is provided, add to filters
     if (bedrooms) {
       if (bedrooms === "5+") {
         filters.numBedrooms = { $gte: 5 };
@@ -300,15 +322,14 @@ const getProperties = async (req, res) => {
       }
     }
 
-    if (location) {
-      filters.location = { $regex: location, $options: "i" };
-    }
-
+    // get properties
     let properties = await propertyModel
       .find(filters)
       .skip((page - 1) * limit)
-      .limit(limit);
+      .limit(limit)
+      .populate("landlord");
 
+    // return properties
     return res.status(StatusCodes.OK).json({
       success: true,
       message: "Properties found",

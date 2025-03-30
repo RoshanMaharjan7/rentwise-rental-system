@@ -2,6 +2,7 @@ import API from "../axiosInstance";
 import { useQuery } from "@tanstack/react-query";
 import { Filters } from "@/components/property/SearchFilters";
 
+// function to get properties
 export const useGetProperties = ({ filters }: { filters: Filters }) => {
   return useQuery({
     queryKey: ["properties", filters],
@@ -14,7 +15,7 @@ export const useGetProperties = ({ filters }: { filters: Filters }) => {
   });
 };
 
-
+// function to get property by id
 export const useGetPropertyById = (id: string) => {
   return useQuery({
     queryKey: ["property", id],

@@ -68,9 +68,9 @@ const SearchFilters = ({
       minPrice: 0,
       maxPrice: 6000,
       location: "",
-      propertyType: "all",
-      bedrooms: "any",
-      bathrooms: "any",
+      propertyType: "",
+      bedrooms: "",
+      bathrooms: "",
       selectedAmenities: [],
     });
   };
@@ -108,7 +108,7 @@ const SearchFilters = ({
             <Select
               value={filters.propertyType}
               onValueChange={(value) =>
-                setFilters({ ...filters, propertyType: value })
+                setFilters({ ...filters, propertyType: value === "all" ? "" : value })
               }
             >
               <SelectTrigger id="property-type" className="w-full">
@@ -157,7 +157,10 @@ const SearchFilters = ({
               <Select
                 value={filters.bedrooms}
                 onValueChange={(value) =>
-                  setFilters({ ...filters, bedrooms: value })
+                  setFilters({
+                    ...filters,
+                    bedrooms: value === "any" ? "" : value,
+                  })
                 }
               >
                 <SelectTrigger id="bedrooms" className="w-full">
@@ -178,7 +181,10 @@ const SearchFilters = ({
               <Select
                 value={filters.bathrooms}
                 onValueChange={(value) =>
-                  setFilters({ ...filters, bathrooms: value })
+                  setFilters({
+                    ...filters,
+                    bathrooms: value === "any" ? "" : value,
+                  })
                 }
               >
                 <SelectTrigger id="bathrooms" className="w-full">
@@ -273,7 +279,10 @@ const SearchFilters = ({
               <Select
                 value={filters.propertyType}
                 onValueChange={(value) =>
-                  setFilters({ ...filters, propertyType: value })
+                  setFilters({
+                    ...filters,
+                    propertyType: value === "all" ? "" : value,
+                  })
                 }
               >
                 <SelectTrigger id="mobile-property-type">
