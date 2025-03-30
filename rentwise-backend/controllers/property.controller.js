@@ -46,7 +46,6 @@ const createProperty = async (req, res) => {
         .json({ error: "Access denied. No token provided" });
     }
 
-    console.log(user);
     const property = await new propertyModel({
       title,
       description,
@@ -95,7 +94,7 @@ const updatePropertyById = async (req, res) => {
       amenities,
       images,
       negotiable,
-      availability
+      availability,
     } = req.body;
 
     const user = req.user;
@@ -237,12 +236,89 @@ const getPropertiesByLandlordId = async (req, res) => {
 
 const getProperties = async (req, res) => {
   try {
-    const properties = await propertyModel.find({ availability: true });
+    let {
+      search,
+      page,
+      limit,
+      sort,
+      minPrice,
+      maxPrice,
+      propertyType,
+      bedrooms,
+      bathrooms,
+      location,
+    } = req.query;
+
+    page = isNaN(Number(page)) ? 1 : Number(page);
+    limit = isNaN(Number(limit)) ? 10 : Number(limit);
+
+    const totalProperties = await propertyModel.countDocuments({
+      availability: true,
+    });
+
+    const totalPages = Math.ceil(totalProperties / limit);
+
+    if (page > totalPages) {
+      return res.status(StatusCodes.BAD_REQUEST).json({
+        success: false,
+        message: `Page number exceeds total number of pages: ${totalPages}`,
+        data: [],
+      });
+    }
+
+    let filters = { availability: true };
+
+    if (search) {
+      filters.title = { $regex: search, $options: "i" };
+    }
+
+    if (minPrice) {
+      filters.price = { $gte: minPrice };
+    }
+
+    if (maxPrice) {
+      filters.price = { $lte: maxPrice };
+    }
+
+    if (propertyType) {
+      filters.type = propertyType;
+    }
+
+    if (bedrooms) {
+      if (bedrooms === "5+") {
+        filters.numBedrooms = { $gte: 5 };
+      } else {
+        filters.numBedrooms = Number(bedrooms);
+      }
+    }
+
+    if (bathrooms) {
+      if (bathrooms === "2+") {
+        filters.numBathrooms = { $gte: 2 };
+      } else {
+        filters.numBathrooms = Number(bathrooms);
+      }
+    }
+
+    if (location) {
+      filters.location = { $regex: location, $options: "i" };
+    }
+
+    let properties = await propertyModel
+      .find(filters)
+      .skip((page - 1) * limit)
+      .limit(limit);
 
     return res.status(StatusCodes.OK).json({
       success: true,
       message: "Properties found",
-      data: properties,
+      data: {
+        page,
+        limit,
+        totalPages,
+        totalProperties,
+        properties,
+      },
     });
   } catch (error) {
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({

@@ -11,7 +11,7 @@ const PropertySchema = new mongoose.Schema(
     description: { type: String },
     type: {
       type: String,
-      enum: ["room", "apartment", "commercial"],
+      enum: ["room", "apartment", "commercial","house"],
       required: true,
     },
     price: { type: Number, required: true },

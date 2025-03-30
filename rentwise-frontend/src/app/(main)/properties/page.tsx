@@ -84,7 +84,7 @@ const PropertyPage = () => {
       <SearchSection filters={filters} setFilters={setFilters} />
       <section className="flex flex-col lg:flex-row gap-6 py-10">
         <SearchFilters filters={filters} setFilters={setFilters} />
-        <PropertyList properties={properties?.data || []} sortOption={sortOption} setSortOption={setSortOption} />
+        <PropertyList properties={properties?.data?.properties || []} sortOption={sortOption} setSortOption={setSortOption} />
       </section>
     </main>
   );
