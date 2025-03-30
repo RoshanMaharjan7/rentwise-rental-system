@@ -33,7 +33,7 @@ export function HeroSection() {
           <div className="flex items-center justify-center">
             <div className="relative h-[350px] w-full overflow-hidden rounded-xl bg-gradient-to-b from-primary/20 to-primary/5 sm:h-[450px]">
               <img
-                src="/home/land-for-sale.png"
+                src="/main/land-for-sale.png"
                 alt="About Us"
                 className="w-full h-full object-cover"
               />

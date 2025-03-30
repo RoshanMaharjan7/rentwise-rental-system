@@ -37,7 +37,7 @@ export function AboutUsSection() {
           <div className="flex items-center justify-center">
             <div className="relative h-[400px] w-full overflow-hidden rounded-xl bg-muted">
               <img
-                src="/home/rent.png"
+                src="/main/rent.png"
                 alt="About Us"
                 className="w-full h-full object-cover"
               />
