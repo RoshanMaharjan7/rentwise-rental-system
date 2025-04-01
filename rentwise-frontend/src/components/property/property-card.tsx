@@ -16,6 +16,8 @@ const amenitiesOptions = [
 
 // PropertyCard component
 export function PropertyCard({ property, viewMode = "grid" }: { property: any, viewMode: "grid" | "list" }) {
+
+  const location = property.location?.title?.split(", ")
   // Render grid view
   if (viewMode === "grid") {
     return (
@@ -46,7 +48,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
           </Link>
           <div className="mt-1 flex items-center text-sm text-muted-foreground">
             <MapPin className="mr-1 h-3 w-3" />
-            {property.location}
+            {location[0]}, {location[location.length - 4]}
           </div>
           <div className="mt-3 flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
@@ -98,7 +100,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
             </Link>
             <div className="mt-1 flex items-center text-sm text-muted-foreground">
               <MapPin className="mr-1 h-3 w-3" />
-              {property.location}
+              {location[0]}, {location[location.length - 4]}
             </div>
             <p className="mt-2 line-clamp-2 text-muted-foreground">{property.description}</p>
             <div className="mt-3 flex items-center gap-4 text-sm">
@@ -114,7 +116,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
             </div>
             <div className="mt-4 flex items-center gap-2">
               {property.amenities.slice(0, 3).map((amenity: string) => (
-                <Badge key={amenity} variant="outline" className="text-xs">
+                <Badge key={amenity} variant="outline" className="text-xs capitalize">
                 {amenity}
                 </Badge>
               ))}

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 
 // PropertyInfo component is used to display the property information on the detail page
 const PropertyInfo = ({ property }: { property: any }) => {
+  
   return (
     <div className="space-y-2">
       <div className="flex items-center justify-between">
@@ -27,7 +28,7 @@ const PropertyInfo = ({ property }: { property: any }) => {
       <h1 className="text-3xl font-bold">{property.title}</h1>
       <div className="flex items-center text-muted-foreground">
         <MapPin className="mr-1 h-4 w-4" />
-        {property.location}
+        {property.location?.title}
       </div>
       <div className="flex flex-wrap items-center gap-4 text-sm">
         <div className="flex items-center">
