@@ -36,3 +36,13 @@ export const useCreateProperty = () => {
     },
   });
 };
+
+// function to update property
+export const useUpdateProperty = () => {
+  return useMutation({
+    mutationFn: async (data: PropertyFormData) => {
+      const response = await API.put(`/properties/${data._id}`, data);
+      return response.data;
+    },
+  });
+};

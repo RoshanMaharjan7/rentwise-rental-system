@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react'
 import { Textarea } from '../ui/textarea'
 import { useForm } from 'react-hook-form'
-import { Building, ImagePlus, Loader2, MapPin, Plus, Trash2 } from 'lucide-react'
+import { Building, ImagePlus, Loader2, LoaderCircle, MapPin, Plus, Trash2 } from 'lucide-react'
 import Link from 'next/link'
 import { Button } from '../ui/button'
 import { Input } from '../ui/input'
@@ -15,8 +15,10 @@ import { RadioGroup, RadioGroupItem } from '../ui/radio-group'
 import { Checkbox } from '../ui/checkbox'
 import useDebounce from '@/hooks/useDebounce'
 import { cn } from '@/lib/utils'
-import { useCreateProperty } from '@/services/api/propertyApi'
+import { useCreateProperty, useUpdateProperty, useGetPropertyById } from '@/services/api/propertyApi'
+import { toast } from 'react-hot-toast'
 export interface PropertyFormData {
+  _id?: string
   title: string
   type: 'room' | 'apartment' | 'commercial' | 'house'
   description: string
@@ -53,7 +55,10 @@ const amenities = [
   { id: 'storage', label: 'Storage' },
 ]
 
-const PropertyForm = ({className}: {className?: string}) => {
+const PropertyForm = ({className, propertyId}: {className?: string, propertyId?: string}) => {
+
+  const isEdit = propertyId ? true : false
+
   const [images, setImages] = useState<string[]>([])
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([])
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -69,7 +74,9 @@ const PropertyForm = ({className}: {className?: string}) => {
   const debouncedLocationSearch = useDebounce(locationSearch, 300)
 
   // API CALLS
-  const { mutate: createProperty } = useCreateProperty()
+  const { mutate: createProperty, isPending: isCreating } = useCreateProperty()
+  const { mutate: updateProperty, isPending: isUpdating } = useUpdateProperty()
+  const { data: property } = useGetPropertyById(propertyId as string)
 
   const {
     register,
@@ -78,6 +85,30 @@ const PropertyForm = ({className}: {className?: string}) => {
     setValue,
     watch,
   } = useForm<PropertyFormData>()
+
+  useEffect(() => {
+    if (property?.data) {
+      setValue('title', property?.data?.title)
+      setValue('type', property?.data?.type)
+      setValue('description', property?.data?.description)
+      setValue('location', property?.data?.location)
+      setValue('numBedrooms', property?.data?.numBedrooms)
+      setValue('numBathrooms', property?.data?.numBathrooms)
+      setValue('numHallways', property?.data?.numHallways)
+      setValue('area', property?.data?.area)
+      setValue('price', property?.data?.price)
+      setValue('securityDeposit', property?.data?.securityDeposit)
+      setValue('negotiable', property?.data?.negotiable)
+      setValue('availability', property?.data?.availability)
+      setValue('amenities', property?.data?.amenities)
+      setValue('images', property?.data?.images)
+      setValue('bannerImage', property?.data?.bannerImage)
+      setSelectedAmenities(property?.data?.amenities)
+      setImages(property?.data?.images)
+      setLocationSearch(property?.data?.location?.title)
+      
+    }
+  }, [property])
 
   useEffect(() => {
     if (debouncedLocationSearch) {
@@ -143,7 +174,42 @@ const PropertyForm = ({className}: {className?: string}) => {
   }
 
   const onSubmit = async (data: PropertyFormData) => {
+
+    if(isCreating || isUpdating) return;
+
     console.log(data)
+
+    if(isEdit) {
+      const postData = {
+        ...property?.data,
+        ...data,
+        images: [""],
+        bannerImage: "images",
+      }
+      updateProperty(postData,{
+        onSuccess: () => {
+          toast.success('Property updated successfully')
+        },
+        onError: (error) => {
+          toast.error(error.message || "Something went wrong")
+        } 
+
+      })
+    } else {
+      const postData = {
+        ...data,
+        images: [""],
+        bannerImage: "images",
+      }
+      createProperty(postData,{
+      onSuccess: () => {
+        toast.success('Property created successfully')
+      },
+      onError: (error) => {
+        toast.error(error.message || "Something went wrong")
+      }
+    })
+  }
   }
 
 
@@ -172,7 +238,7 @@ const PropertyForm = ({className}: {className?: string}) => {
 
             <div className="space-y-2">
               <Label htmlFor="type">Property Type</Label>
-              <Select onValueChange={(value) => setValue('type', value as 'room' | 'apartment' | 'commercial' | 'house')}>
+              <Select value={watch('type')} onValueChange={(value) => setValue('type', value as 'room' | 'apartment' | 'commercial' | 'house')}>
                 <SelectTrigger className='w-full' id="type">
                   <SelectValue placeholder="Select property type" />
                 </SelectTrigger>
@@ -267,12 +333,26 @@ const PropertyForm = ({className}: {className?: string}) => {
           <div className="grid gap-4 sm:grid-cols-4">
             <div className="space-y-2">
               <Label htmlFor="bedrooms">Bedrooms</Label>
-              <Select onValueChange={(value) => setValue('numBedrooms', parseInt(value))}>
+              <Select value={watch('numBedrooms')?.toString()} onValueChange={(value) => setValue('numBedrooms', parseInt(value))}>
                 <SelectTrigger className='w-full' id="bedrooms">
                   <SelectValue placeholder="Select" />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="0">Studio</SelectItem>
+                  <SelectItem value="1">1</SelectItem>
+                  <SelectItem value="2">2</SelectItem>
+                  <SelectItem value="3">3</SelectItem>
+                  <SelectItem value="4">4</SelectItem>
+                  <SelectItem value="5">5+</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="hallways">Hallways</Label>
+              <Select value={watch('numHallways')?.toString()} onValueChange={(value) => setValue('numHallways', parseInt(value))}>
+                <SelectTrigger className='w-full' id="hallways">
+                  <SelectValue placeholder="Select" />
+                </SelectTrigger>
+                <SelectContent>
                   <SelectItem value="1">1</SelectItem>
                   <SelectItem value="2">2</SelectItem>
                   <SelectItem value="3">3</SelectItem>
@@ -284,7 +364,7 @@ const PropertyForm = ({className}: {className?: string}) => {
 
             <div className="space-y-2">
               <Label htmlFor="bathrooms">Bathrooms</Label>
-              <Select onValueChange={(value) => setValue('numBathrooms', parseInt(value))}>
+              <Select value={watch('numBathrooms')?.toString()} onValueChange={(value) => setValue('numBathrooms', parseInt(value))}>
                 <SelectTrigger className='w-full' id="bathrooms">
                   <SelectValue placeholder="Select" />
                 </SelectTrigger>
@@ -400,7 +480,7 @@ const PropertyForm = ({className}: {className?: string}) => {
             <div className="space-y-2">
               
               <Label htmlFor="negotiable">Negotiable</Label>
-              <Select onValueChange={(value) => setValue('negotiable', value === 'true' ? true : false)}>
+              <Select value={watch('negotiable')?.toString()} onValueChange={(value) => setValue('negotiable', value === 'true' ? true : false)}>
                 <SelectTrigger className='w-full' id="negotiable">
                   <SelectValue placeholder="Negotiable Status" />
                 </SelectTrigger>
@@ -413,7 +493,7 @@ const PropertyForm = ({className}: {className?: string}) => {
 
             <div className="space-y-2">
               <Label htmlFor="availability">Availability</Label>
-              <Select onValueChange={(value) => setValue('availability', value === 'true' ? true : false)}>
+              <Select value={watch('availability')?.toString()} onValueChange={(value) => setValue('availability', value === 'true' ? true : false)}>
                 <SelectTrigger className='w-full' id="availability">
                   <SelectValue placeholder="Availability Status" />
                 </SelectTrigger>
@@ -487,8 +567,8 @@ const PropertyForm = ({className}: {className?: string}) => {
           <Button variant="outline" type="button" asChild>
             <Link href="/dashboard">Cancel</Link>
           </Button>
-          <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? (
+          <Button type="submit" disabled={isCreating || isUpdating}>
+            {isCreating || isUpdating ? (
               <>
                 <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                 Saving...
@@ -496,7 +576,7 @@ const PropertyForm = ({className}: {className?: string}) => {
             ) : (
               <>
                 <Plus className="mr-2 h-4 w-4" />
-                Add Property
+                {isEdit ? "Update Property" : "Add Property"} {isCreating || isUpdating ? <LoaderCircle className='ml-2 h-4 w-4 animate-spin' /> : ""}
               </>
             )}
           </Button>
