@@ -36,7 +36,7 @@ const Navbar = () => {
         </nav>
         <div className="flex items-center gap-4 ">
           <Link
-            href="/"
+            href="/properties/list"
             className="text-sm flex items-center gap-2 hover:underline font-medium"
           >
             <Building className="w-4 h-4" />
