@@ -1,6 +1,7 @@
 import API from "../axiosInstance";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { Filters } from "@/components/property/SearchFilters";
+import { PropertyFormData } from "@/components/property/property-form";
 
 // function to get properties
 export const useGetProperties = ({ filters }: { filters: Filters }) => {
@@ -21,6 +22,16 @@ export const useGetPropertyById = (id: string) => {
     queryKey: ["property", id],
     queryFn: async () => {
       const response = await API.get(`/properties/${id}`);
+      return response.data;
+    },
+  });
+};
+
+// function to create property
+export const useCreateProperty = () => {
+  return useMutation({
+    mutationFn: async (data: PropertyFormData) => {
+      const response = await API.post("/properties", data);
       return response.data;
     },
   });
