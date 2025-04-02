@@ -21,9 +21,9 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
-import { useCreateBooking } from "@/services/api/bookingApi"  
+import { useCreateBooking, useGetMyBookings } from "@/services/api/bookingApi"  
 import { toast } from "react-hot-toast"
-
+import { useQueryClient } from "@tanstack/react-query"
 interface BookingFormData {
   visitDate: string
   prefferedTime: string
@@ -31,11 +31,23 @@ interface BookingFormData {
   prefferedContact: "email" | "phone"
 }
 
+
+const bookingTimes = {
+  morning: "9AM - 12PM",
+  afternoon: "12PM - 5PM",
+  evening: "5PM - 8PM"
+}
 // BookingCard component is used to display the booking card on the detail page
 export function BookingCard({ property }: { property: any }) {
   const [isBookingDialogOpen, setIsBookingDialogOpen] = useState(false)
 
-  console.log("property",property)
+  const queryClient = useQueryClient()
+
+  const { data: myBookings, isLoading: isLoadingMyBookings } = useGetMyBookings()
+
+  // Check if the booking is already requested
+  const isBookingAlreadyRequested = myBookings?.bookings?.find((booking: any) => booking.property === property?._id)
+
 
   // API CALLS
   const { mutate: createBooking, isPending: isCreatingBooking } = useCreateBooking()
@@ -66,6 +78,8 @@ export function BookingCard({ property }: { property: any }) {
     createBooking(postData, {
       onSuccess: (data) => {
         toast.success("Booking request submitted successfully! The landlord will contact you soon.")
+        // Invalidate the my-bookings query
+        queryClient.invalidateQueries({ queryKey: ["my-bookings"] })
         setIsBookingDialogOpen(false)
       },
       onError: (error: any) => {
@@ -92,7 +106,7 @@ export function BookingCard({ property }: { property: any }) {
             <span className="font-medium">${property.price}</span>
           </div>
         </div>
-        <Dialog open={isBookingDialogOpen} onOpenChange={setIsBookingDialogOpen}>
+        { !isBookingAlreadyRequested ? <Dialog open={isBookingDialogOpen} onOpenChange={setIsBookingDialogOpen}>
           <DialogTrigger asChild>
             <Button className="w-full">Schedule a Viewing</Button>
           </DialogTrigger>
@@ -179,6 +193,12 @@ export function BookingCard({ property }: { property: any }) {
             </form>
           </DialogContent>
         </Dialog>
+        
+      : <Button variant="outline"  className="flex justify-center w-full border-theme text-theme items-center h-full">
+          Booking already requested <span className="text-text-theme font-semibold">
+            ({bookingTimes[isBookingAlreadyRequested?.prefferedTime as keyof typeof bookingTimes]})
+          </span>
+        </Button>}
        
       </CardContent>
     </Card>
