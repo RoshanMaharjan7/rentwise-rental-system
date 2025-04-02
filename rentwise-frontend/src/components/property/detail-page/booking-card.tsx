@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { Calendar, Loader2 } from "lucide-react"
+import { useForm } from "react-hook-form"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -20,56 +21,57 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
 import { Textarea } from "@/components/ui/textarea"
+import { useCreateBooking } from "@/services/api/bookingApi"  
+import { toast } from "react-hot-toast"
+
+interface BookingFormData {
+  visitDate: string
+  prefferedTime: string
+  information: string
+  prefferedContact: "email" | "phone"
+}
 
 // BookingCard component is used to display the booking card on the detail page
 export function BookingCard({ property }: { property: any }) {
   const [isBookingDialogOpen, setIsBookingDialogOpen] = useState(false)
-  const [isSubmitting, setIsSubmitting] = useState(false)
 
-  // Form state
-  const [bookingForm, setBookingForm] = useState({
-    date: "",
-    time: "",
-    name: "",
-    email: "",
-    phone: "",
-    message: "",
-    contactMethod: "email",
+  console.log("property",property)
+
+  // API CALLS
+  const { mutate: createBooking, isPending: isCreatingBooking } = useCreateBooking()
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    formState: { errors },
+  } = useForm<BookingFormData>({
+    defaultValues: {
+      visitDate: "",
+      prefferedTime: "",
+      information: "",
+      prefferedContact: "email",
+    }
   })
 
-  // Handle form input changes
-  const handleInputChange = (e: any) => {
-    const { name, value } = e.target
-    setBookingForm((prev) => ({ ...prev, [name]: value }))
-  }
-
-  // Handle radio input changes
-  const handleRadioChange = (value: string) => {
-    setBookingForm((prev) => ({ ...prev, contactMethod: value }))
-  }
-
-  // Handle select input changes
-  const handleSelectChange = (name: string, value: string) => {
-    setBookingForm((prev) => ({ ...prev, [name]: value }))
-  }
-
   // Submit booking request
-  const handleSubmitBooking = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault()
-    setIsSubmitting(true)
-
-    try {
-      // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 2000))
-
-      // Close dialog and show success message
-      setIsBookingDialogOpen(false)
-      alert("Booking request submitted successfully! The landlord will contact you soon.")
-    } catch (error) {
-      console.error("Error submitting booking request:", error)
-    } finally {
-      setIsSubmitting(false)
+  const onSubmit =  (data: BookingFormData) => {
+    const postData = {
+      ...data,
+      property: property?._id,
+      landlord: property?.landlord?._id,
     }
+
+    console.log("postData",postData)
+    createBooking(postData, {
+      onSuccess: (data) => {
+        toast.success("Booking request submitted successfully! The landlord will contact you soon.")
+        setIsBookingDialogOpen(false)
+      },
+      onError: (error: any) => {
+        toast.error(error?.response?.data?.error || "Something went wrong")
+      }
+    })
   }
 
   return (
@@ -99,23 +101,23 @@ export function BookingCard({ property }: { property: any }) {
               <DialogTitle>Schedule a Viewing</DialogTitle>
               <DialogDescription>Fill out the form below to schedule a viewing of this property.</DialogDescription>
             </DialogHeader>
-            <form onSubmit={handleSubmitBooking} className="space-y-4">
+            <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label htmlFor="date">Preferred Date</Label>
+                  <Label htmlFor="visitDate">Preferred Date</Label>
                   <Input
-                    id="date"
-                    name="date"
+                    id="visitDate"
                     type="date"
-                    value={bookingForm.date}
-                    onChange={handleInputChange}
-                    required
+                    {...register("visitDate", { required: "Preferred date is required" })}
                   />
+                  {errors.visitDate && (
+                    <p className="text-sm text-red-600">{errors.visitDate.message}</p>
+                  )}
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="time">Preferred Time</Label>
-                  <Select value={bookingForm.time} onValueChange={(value) => handleSelectChange("time", value)}>
-                    <SelectTrigger id="time" className="w-full">
+                  <Label htmlFor="prefferedTime">Preferred Time</Label>
+                  <Select onValueChange={(value) => setValue("prefferedTime", value)}>
+                    <SelectTrigger id="prefferedTime" className="w-full">
                       <SelectValue placeholder="Select time" />
                     </SelectTrigger>
                     <SelectContent>
@@ -124,23 +126,31 @@ export function BookingCard({ property }: { property: any }) {
                       <SelectItem value="evening">Evening (5PM - 8PM)</SelectItem>
                     </SelectContent>
                   </Select>
+                  {errors.prefferedTime && (
+                    <p className="text-sm text-red-600">{errors.prefferedTime.message}</p>
+                  )}
                 </div>
               </div>
              
               <div className="space-y-2">
-                <Label htmlFor="message">Additional Information</Label>
+                <Label htmlFor="information">Additional Information</Label>
                 <Textarea
-                  id="message"
-                  name="message"
-                  value={bookingForm.message}
-                  onChange={handleInputChange}
+                  id="information"
+                  {...register("information")}
                   placeholder="Any specific questions or requirements..."
                   className="min-h-[100px]"
                 />
+                {errors.information && (
+                  <p className="text-sm text-red-600">{errors.information.message}</p>
+                )}
               </div>
               <div className="space-y-2">
                 <Label>Preferred Contact Method</Label>
-                <RadioGroup value={bookingForm.contactMethod} onValueChange={handleRadioChange} className="flex gap-4">
+                <RadioGroup
+                  defaultValue="email"
+                  onValueChange={(value) => setValue("prefferedContact", value as "email" | "phone")}
+                  className="flex gap-4"
+                >
                   <div className="flex items-center space-x-2">
                     <RadioGroupItem value="email" id="contact-email" />
                     <Label htmlFor="contact-email">Email</Label>
@@ -150,10 +160,13 @@ export function BookingCard({ property }: { property: any }) {
                     <Label htmlFor="contact-phone">Phone</Label>
                   </div>
                 </RadioGroup>
+                {errors.prefferedContact && (
+                  <p className="text-sm text-red-600">{errors.prefferedContact.message}</p>
+                )}
               </div>
               <DialogFooter>
-                <Button type="submit" disabled={isSubmitting}>
-                  {isSubmitting ? (
+                <Button type="submit" disabled={isCreatingBooking}>
+                  {isCreatingBooking ? (
                     <>
                       <Loader2 className="mr-2 h-4 w-4 animate-spin" />
                       Submitting...
