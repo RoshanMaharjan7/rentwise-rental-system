@@ -246,7 +246,7 @@ const SearchFilters = ({
             Filters
           </Button>
         </SheetTrigger>
-        <SheetContent side="left" className="w-[300px] sm:w-[400px]">
+        <SheetContent side="left" className="w-[300px] sm:w-[400px] px-4">
           <SheetHeader>
             <SheetTitle>Filters</SheetTitle>
           </SheetHeader>

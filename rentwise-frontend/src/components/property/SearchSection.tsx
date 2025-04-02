@@ -54,15 +54,15 @@ const SearchSection = ({
     
     
   return (
-    <section className='bg-[#457B9D33] rounded-md shadow-md p-4'>
-        <div className='flex gap-6 items-center'>
+    <section className='bg-[#457B9D33] rounded-md shadow-md p-4 font-poppins'>
+        <div className='flex gap-2 md:gap-6 items-center'>
             <span className='w-full relative'>
-                <Search className='w-5 h-5 text-gray-400 absolute left-5 top-1/2 -translate-y-1/2' />
+                <Search className='w-5 h-5 text-gray-400 absolute left-3 md:left-5 top-1/2 -translate-y-1/2' />
                 <Input
                     placeholder='Search for properties...'
                     value={inputValue}
                     onChange={handleInputChange}
-                    className='w-full pl-16 bg-white py-5 rounded-lg  placeholder:text-gray-400'
+                    className='w-full pl-10 md:pl-16 bg-white py-5 rounded-lg  placeholder:text-gray-400'
             />
             </span>
            
@@ -74,8 +74,8 @@ const SearchSection = ({
             </Button>
         </div>
 
-        <div className='flex gap-4 items-center mt-4'>
-            <p className='text-lg font-semibold'>Popular Searches: </p>
+        <div className='flex flex-col md:flex-row gap-x-4 gap-y-2 items-center mt-4'>
+            <p className='text-sm sm:text-lg font-semibold'>Popular Searches: </p>
             <div className='flex gap-2'>
                 {popularSearches.map((search) => (
                     <Button key={search.id} 
@@ -83,7 +83,7 @@ const SearchSection = ({
                             ...filters,
                             searchTerm: search.name,
                         })}
-                        variant='outline' className='rounded-full px-3 py-1 h-fit'>
+                        variant='outline' className='text-sm sm:text-base rounded-full px-3 py-1 h-fit'>
                         {search.name}
                     </Button>
                 ))}
