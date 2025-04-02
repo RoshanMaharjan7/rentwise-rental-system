@@ -9,4 +9,5 @@ router.get("/", getReviews);
 router.get("/:propertyId", getReviewByPropertyId);
 router.get("/:propertyId/average-rating", getAverageRating);
 
+
 module.exports = router;
