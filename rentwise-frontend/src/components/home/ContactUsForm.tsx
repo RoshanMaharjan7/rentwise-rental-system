@@ -3,7 +3,9 @@
 import { useForm } from "react-hook-form";
 import { Button } from "../ui/button";
 import React from "react";
-
+import { useSubmitContact } from "@/services/api/contactApi";
+import { toast } from "react-hot-toast";
+import { Loader2 } from "lucide-react";
 interface ContactUsFormData {
   firstName: string;
   lastName: string;
@@ -18,8 +20,17 @@ const ContactUsForm = () => {
     formState: { errors },
   } = useForm<ContactUsFormData>();
 
+  const { mutate: submitContact, isPending } = useSubmitContact();
+
   const onSubmit = (data: ContactUsFormData) => {
-    console.log(data);
+    submitContact(data, {
+      onSuccess: () => {
+        toast.success("Message sent successfully");
+      },
+      onError: () => {
+        toast.error("Failed to send message");
+      },
+    });
   };
 
   return (
@@ -76,8 +87,8 @@ const ContactUsForm = () => {
             <p className="text-red-500 text-xs">{errors.message.message}</p>
           )}
         </div>
-        <Button type="submit" className="w-full">
-          Send Message
+        <Button type="submit" className="w-full" disabled={isPending}>
+          {isPending ? "Sending..." : "Send Message"}
         </Button>
       </div>
     </form>
