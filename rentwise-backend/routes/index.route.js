@@ -13,6 +13,6 @@ router.use("/auth", authRouter);
 router.use("/contact", contactRouter);
 router.use("/properties", propertyRouter);
 router.use("/bookings", bookingRouter);
-router.use("/bookings", reviewRouter);
+router.use("/reviews", reviewRouter);
 
 module.exports = router;
