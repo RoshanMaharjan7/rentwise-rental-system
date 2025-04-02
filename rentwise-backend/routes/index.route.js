@@ -10,6 +10,7 @@ const reviewRouter = require("./review.route.js");
 
 // ROUTES USES
 router.use("/auth", authRouter);
+router.use("/contact", contactRouter);
 router.use("/properties", propertyRouter);
 router.use("/bookings", bookingRouter);
 router.use("/contacts", contactRouter);
