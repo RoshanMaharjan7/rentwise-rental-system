@@ -3,7 +3,11 @@ import { ArrowLeft } from "lucide-react";
 import React from "react";
 import Link from "next/link";
 import PropertyForm from "@/components/property/property-form";
-const EditProperty = async ({ params }: { params: { id: string } }) => {
+const EditProperty = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) => {
   const { id } = await params;
   return (
     <>

@@ -4,8 +4,13 @@ import Link from 'next/link'
 import React from 'react'
 import DetailSection from '@/components/property/detail-page/DetailSection'
 
+
 // PropertyDetailsPage component is used to display the property details on the detail page
-const PropertyDetailsPage = async ({ params }: { params: { id: string } }) => {
+const PropertyDetailsPage = async ({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) => {
   // Get the property id from the url
   const { id } = await params;
   return (
