@@ -279,7 +279,7 @@ const getProperties = async (req, res) => {
     if (search) {
       filters.$or = [
         { title: { $regex: search, $options: "i" } },
-        { location: { $regex: search, $options: "i" } },
+        { "location.title": { $regex: search, $options: "i" } }, // Correct way
       ];
     }
 
