@@ -1,0 +1,24 @@
+import { useMutation, useQuery } from "@tanstack/react-query"
+import API from "../axiosInstance"
+
+// Create Booking
+export const useCreateBooking = () => {
+    return useMutation({
+        mutationFn: async (bookingData: any) => {
+            const response = await API.post("/bookings", bookingData)
+            return response.data
+        }
+    })
+}
+
+// Get My Bookings
+export const useGetMyBookings = () => {
+    return useQuery({
+        queryKey: ["my-bookings"],
+        queryFn: async () => {
+            const response = await API.get("/bookings/my-bookings")
+            return response.data
+        }
+    })
+}
+
