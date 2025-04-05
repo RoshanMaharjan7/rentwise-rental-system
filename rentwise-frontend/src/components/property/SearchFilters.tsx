@@ -25,6 +25,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Slider } from "@/components/ui/slider";
+import { useRouter } from "next/navigation";
 
 interface Amenity {
   id: string;
@@ -61,6 +62,9 @@ const SearchFilters = ({
   filters: Filters;
   setFilters: (filters: Filters) => void;
 }) => {
+
+  const router = useRouter();
+
   // Reset filters
   const resetFilters = () => {
     setFilters({
@@ -73,6 +77,7 @@ const SearchFilters = ({
       bathrooms: "",
       selectedAmenities: [],
     });
+    router.replace("/properties");
   };
 
   // Toggle amenity
@@ -89,6 +94,9 @@ const SearchFilters = ({
   const applyFilters = () => {
     // This function can be used to trigger any additional filtering logic
     // For now, we'll just keep the state updates
+    router.replace(
+      `/properties?searchTerm=${filters.searchTerm}&propertyType=${filters.propertyType}&minPrice=${filters.minPrice}&maxPrice=${filters.maxPrice}`
+    );
   };
 
   return (

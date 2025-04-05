@@ -30,7 +30,6 @@ const createProperty = async (req, res) => {
       !images ||
       !bannerImage ||
       !amenities ||
-      !negotiable ||
       !area
     ) {
       return res
@@ -236,7 +235,6 @@ const getPropertiesByLandlordId = async (req, res) => {
 
 const getProperties = async (req, res) => {
   try {
-
     // get query params
     let {
       search,
@@ -400,6 +398,34 @@ const getPropertyById = async (req, res) => {
   }
 };
 
+const getLatestProperties = async (req, res) => {
+  try {
+    const properties = await propertyModel
+      .find({ availability: true })
+      .sort({ createdAt: -1 })
+      .limit(6)
+      .populate("landlord");
+
+    if (!properties) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Properties not found" });
+    }
+
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Properties found",
+      data: properties,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Properties not found",
+      error: error.message,
+    });
+  }
+};
+
 module.exports = {
   createProperty,
   getProperties,
@@ -409,4 +435,5 @@ module.exports = {
   getPropertiesByLandlordId,
   updatePropertyById,
   deletePropertyById,
+  getLatestProperties,
 };

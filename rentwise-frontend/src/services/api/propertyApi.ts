@@ -46,3 +46,13 @@ export const useUpdateProperty = () => {
     },
   });
 };
+
+// function to delete property
+export const useDeleteProperty = () => {
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const response = await API.delete(`/properties/${id}`);
+      return response.data;
+    },
+  });
+};

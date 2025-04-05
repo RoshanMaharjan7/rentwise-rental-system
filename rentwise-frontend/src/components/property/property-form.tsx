@@ -188,20 +188,23 @@ const PropertyForm = ({
       const newImages = await Promise.all(
         Array.from(files).map(async (file) => {
           return new Promise<string>((resolve, reject) => {
-            uploadImage({ file }, {
-              onSuccess: (data: any) => {
-                console.log("data::", data);
-                resolve(data.secure_url); // Resolving with the image URL
-              },
-              onError: (error: any) => {
-                toast.error(error.message || "Something went wrong");
-                reject(); // Rejecting in case of error
+            uploadImage(
+              { file },
+              {
+                onSuccess: (data: any) => {
+                  console.log("data::", data);
+                  resolve(data.secure_url); // Resolving with the image URL
+                },
+                onError: (error: any) => {
+                  toast.error(error.message || "Something went wrong");
+                  reject(); // Rejecting in case of error
+                },
               }
-            });
+            );
           });
         })
       );
-  
+
       // Only update images with the valid URLs
       setImages((prev) => [...prev, ...newImages]);
       setValue(
@@ -210,7 +213,6 @@ const PropertyForm = ({
       );
     }
   };
-  
 
   const removeImage = (index: number) => {
     setImages((prev) => prev.filter((_, i) => i !== index));
@@ -606,21 +608,29 @@ const PropertyForm = ({
 
         <div className="space-y-4">
           <div className="flex flex-col items-center justify-center rounded-lg border border-dashed p-8 border-primary/30 bg-primary/5">
-            <ImagePlus className="mb-4 h-10 w-10 text-primary/60" />
-            <div className="space-y-2 text-center">
-              <h3 className="text-lg font-medium">Upload Property Images</h3>
-              <p className="text-sm text-muted-foreground">
-                Drag and drop your images here or click to browse
-              </p>
-            </div>
-            <Input
-              id="images"
-              type="file"
-              accept="image/*"
-              multiple
-              className="mt-4 w-full max-w-xs cursor-pointer"
-              onChange={handleImageUpload}
-            />
+            {isUploading ? (
+              <Loader2 className="h-6 w-6 animate-spin text-primary" />
+            ) : (
+              <>
+                <ImagePlus className="mb-4 h-10 w-10 text-primary/60" />
+                <div className="space-y-2 text-center">
+                  <h3 className="text-lg font-medium">
+                    Upload Property Images
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    Drag and drop your images here or click to browse
+                  </p>
+                </div>
+                <Input
+                  id="images"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="mt-4 w-full max-w-xs cursor-pointer"
+                  onChange={handleImageUpload}
+                />
+              </>
+            )}
           </div>
 
           {images.length > 0 && (

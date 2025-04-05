@@ -5,6 +5,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
 // PropertyTabs component is used to display the property tabs on the detail page
 const PropertyTabs = ({ property }: { property: any }) => {
+
+  const mapSrc = `https://maps.google.com/maps?q=${property?.location?.lat},${property?.location?.lng}&hl=en&z=14&output=embed`
+
   return (
     <Tabs defaultValue="description" className="w-full">
       <TabsList className="grid w-full grid-cols-4 bg-secondary">
@@ -47,10 +50,16 @@ const PropertyTabs = ({ property }: { property: any }) => {
       </TabsContent>
       <TabsContent value="location" className="mt-4 space-y-4">
         <div className="aspect-video overflow-hidden rounded-lg bg-muted">
-          <div className="flex h-full items-center justify-center">
-            <MapPin className="h-12 w-12 text-muted-foreground" />
-            <span className="sr-only">Map placeholder</span>
-          </div>
+        <iframe
+        width="100%"
+        height="100%"
+        frameBorder="0"
+        style={{ border: 0 }}
+        src={mapSrc}
+        allowFullScreen
+        aria-hidden="false"
+        // tabIndex="0"
+      ></iframe>
         </div>
         {/* <div className="space-y-2">
           <h3 className="font-semibold">Nearby Places</h3>
