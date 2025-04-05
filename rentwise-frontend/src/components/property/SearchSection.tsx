@@ -7,19 +7,11 @@ import { Search } from 'lucide-react';
 const popularSearches = [
     {
         id: 1,
-        name: "1 BHK",
+        name: "apartment",
     },
     {
         id: 2,
-        name: "2 BHK",
-    },
-    {
-        id: 3,
-        name: "3 BHK",
-    },
-    {
-        id: 4,
-        name: "4 BHK",
+        name: "Gwarko",
     },
     
 ]

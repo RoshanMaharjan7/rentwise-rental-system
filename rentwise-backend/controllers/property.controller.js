@@ -30,7 +30,6 @@ const createProperty = async (req, res) => {
       !images ||
       !bannerImage ||
       !amenities ||
-      !negotiable ||
       !area
     ) {
       return res
