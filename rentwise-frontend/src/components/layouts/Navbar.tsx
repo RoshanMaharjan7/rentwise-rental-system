@@ -23,13 +23,13 @@ const Navbar = () => {
           <Link href="/properties" className="text-sm font-medium">
             Properties
           </Link>
-          <Link href="#how-it-works" className="text-sm font-medium">
+          <Link href="/#how-it-works" className="text-sm font-medium">
             How It Works
           </Link>
-          <Link href="#about" className="text-sm font-medium">
+          <Link href="/#about" className="text-sm font-medium">
             About
           </Link>
-          <Link href="#contact" className="text-sm font-medium">
+          <Link href="/#contact" className="text-sm font-medium">
             Contact
           </Link>
         </nav>

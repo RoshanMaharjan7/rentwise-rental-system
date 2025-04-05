@@ -22,3 +22,13 @@ export const useGetMyBookings = () => {
     })
 }
 
+// Update Status of Booking
+export const useUpdateBookingStatus = () => {
+    return useMutation({
+        mutationFn: async (bookingData: any) => {
+            const response = await API.patch(`/bookings/status/${bookingData?._id}`, bookingData)
+            return response.data
+        }
+    })
+}
+
