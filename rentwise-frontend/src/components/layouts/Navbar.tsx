@@ -1,8 +1,7 @@
 import React from "react";
-import { Button } from "../ui/button";
 import Link from "next/link";
 import Image from "next/image";
-import { Building } from "lucide-react";
+import NavProfile from "./NavProfile";
 
 // Navbar Component
 const Navbar = () => {
@@ -34,19 +33,7 @@ const Navbar = () => {
             Contact
           </Link>
         </nav>
-        <div className="flex items-center gap-4 ">
-          <Link
-            href="/properties/list"
-            className="text-sm flex items-center gap-2 hover:underline font-medium"
-          >
-            <Building className="w-4 h-4" />
-            List your property
-          </Link>
-          {/* Auth Changes Left */}
-          <Link href="/auth/login">
-            <Button>Login</Button>
-          </Link>
-        </div>
+       <NavProfile />
       </div>
     </header>
   );

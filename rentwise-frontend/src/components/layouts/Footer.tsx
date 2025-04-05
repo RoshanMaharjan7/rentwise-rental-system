@@ -5,7 +5,7 @@ import { FaFacebook, FaInstagram, FaTwitter, FaWhatsapp } from "react-icons/fa";
 // Footer Component
 export function Footer() {
   return (
-    <footer className="w-full bg-theme border-t  text-white font-poppins">
+    <footer className="w-full bg-theme border-t text-white font-poppins">
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 gap-y-8 md:gap-8 px-4 py-6 sm:px-8 max-w-[1400px] mx-auto">
         <div className="col-span-1 space-y-2">
           <h3 className="text-lg font-semibold">About Us</h3>
