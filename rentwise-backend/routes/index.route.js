@@ -7,6 +7,7 @@ const propertyRouter = require("./property.route.js");
 const bookingRouter = require("./booking.route.js");
 const contactRouter = require("./contact.route.js");
 const reviewRouter = require("./review.route.js");
+const userRouter = require("./user.route.js")
 
 // ROUTES USES
 router.use("/auth", authRouter);
@@ -15,5 +16,6 @@ router.use("/properties", propertyRouter);
 router.use("/bookings", bookingRouter);
 router.use("/contacts", contactRouter);
 router.use("/reviews", reviewRouter);
+router.use("/users", userRouter);
 
 module.exports = router;
