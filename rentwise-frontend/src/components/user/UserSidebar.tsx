@@ -10,7 +10,7 @@ const UserSidebar = () => {
   const isActive = (path: string) =>
     pathname === path ? "bg-theme/30" : "border-2 border-[#E4E4E7] hover:bg-theme/10";
   return (
-    <nav className="w-[300px] hidden h-fit mt-12 lg:flex flex-col gap-4 border-2 border-[#E4E4E7] rounded-lg py-6 px-6">
+    <nav className="min-w-[300px] hidden h-fit mt-12 lg:flex flex-col gap-4 border-2 border-[#E4E4E7] rounded-lg py-6 px-6">
       <Link
         href="/profile"
         className={cn(
