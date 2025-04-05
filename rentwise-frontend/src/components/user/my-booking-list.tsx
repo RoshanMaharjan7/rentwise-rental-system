@@ -28,7 +28,6 @@ const MyBookingList = () => {
   const [groupedBookings, setGroupedBookings] = useState<GroupedBookings[]>([]);
   const { data: bookings, isLoading } = useGetMyBookings();
 
-  console.log("Bookings: ", bookings);
 
   function groupBookingsByMonth(bookings: Booking[]): GroupedBookings[] {
     const groups: Record<string, Booking[]> = {};
@@ -59,9 +58,8 @@ const MyBookingList = () => {
     }
   }, [bookings]);
 
-  console.log("Grouped Bookings: ", groupedBookings);
   return (
-    <div className="font-poppins">
+    <div className="font-poppins space-y-4">
       {groupedBookings?.map((group, index) => (
         <div key={index} className="space-y-4">
           <h3 className="font-semibold text-2xl">{getMonthName(parseInt(group.month.split("-")[1]))}</h3>

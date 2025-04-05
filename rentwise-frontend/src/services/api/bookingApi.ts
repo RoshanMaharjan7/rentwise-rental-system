@@ -32,3 +32,14 @@ export const useUpdateBookingStatus = () => {
     })
 }
 
+
+// Get My Appointments
+export const useGetMyAppointments = () => {
+    return useQuery({
+        queryKey: ["my-appointments"],
+        queryFn: async () => {
+            const response = await API.get("/bookings/my-appointments")
+            return response.data
+        }
+    })
+}
