@@ -66,7 +66,7 @@ export function Footer() {
       </div>
       <div className="container flex flex-col items-center justify-center gap-4 border-t py-6 md:flex-row px-4 sm:px-8 max-w-[1400px] mx-auto">
         <p className="text-sm font-medium">
-          {/* Get the current year */}© {new Date().getFullYear()} RentEase.
+          {/* Get the current year */}© {new Date().getFullYear()} RentWise.
           All rights reserved.
         </p>
       </div>

@@ -45,8 +45,8 @@ const amenitiesOptions: Amenity[] = [
 
 export interface Filters {
   searchTerm: string;
-  minPrice: number;
-  maxPrice: number;
+  minPrice: string;
+  maxPrice: string;
   location: string;
   propertyType: string;
   bedrooms: string;
@@ -62,15 +62,14 @@ const SearchFilters = ({
   filters: Filters;
   setFilters: (filters: Filters) => void;
 }) => {
-
   const router = useRouter();
 
   // Reset filters
   const resetFilters = () => {
     setFilters({
       searchTerm: "",
-      minPrice: 0,
-      maxPrice: 6000,
+      minPrice: "",
+      maxPrice: "",
       location: "",
       propertyType: "",
       bedrooms: "",
@@ -116,7 +115,10 @@ const SearchFilters = ({
             <Select
               value={filters.propertyType}
               onValueChange={(value) =>
-                setFilters({ ...filters, propertyType: value === "all" ? "" : value })
+                setFilters({
+                  ...filters,
+                  propertyType: value === "all" ? "" : value,
+                })
               }
             >
               <SelectTrigger id="property-type" className="w-full">
@@ -142,7 +144,7 @@ const SearchFilters = ({
                 ${filters.minPrice} - ${filters.maxPrice}
               </span>
             </div>
-            <Slider
+            {/* <Slider
               defaultValue={[0, 6000]}
               min={0}
               max={6000}
@@ -156,7 +158,24 @@ const SearchFilters = ({
                 })
               }
               className="[&>span:first-child]:bg-primary"
-            />
+            /> */}
+            <div className="flex gap-1 items-center">
+              <Input
+                value={filters.minPrice}
+                onChange={(e) =>
+                  setFilters({ ...filters, minPrice: e.target.value })
+                }
+                className="w-full"
+              />
+              -
+              <Input
+                value={filters.maxPrice}
+                onChange={(e) =>
+                  setFilters({ ...filters, maxPrice: e.target.value })
+                }
+                className="w-full"
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -266,20 +285,23 @@ const SearchFilters = ({
                   ${filters.minPrice} - ${filters.maxPrice}
                 </span>
               </div>
-              <Slider
-                defaultValue={[0, 6000]}
-                min={0}
-                max={6000}
-                step={100}
-                value={[filters.minPrice, filters.maxPrice]}
-                onValueChange={(value) =>
-                  setFilters({
-                    ...filters,
-                    minPrice: value[0],
-                    maxPrice: value[1],
-                  })
-                }
-              />
+              <div className="flex gap-1 items-center">
+                <Input
+                  value={filters.minPrice}
+                  onChange={(e) =>
+                    setFilters({ ...filters, minPrice: e.target.value })
+                  }
+                  className="w-full"
+                />
+                -
+                <Input
+                  value={filters.maxPrice}
+                  onChange={(e) =>
+                    setFilters({ ...filters, maxPrice: e.target.value })
+                  }
+                  className="w-full"
+                />
+              </div>
             </div>
 
             <div className="space-y-2">
