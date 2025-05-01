@@ -17,10 +17,12 @@ import {
 import { useQueryClient } from "@tanstack/react-query";
 import Link from "next/link";
 import { useUser } from "@/providers/UserProvider";
+import { useRouter } from "next/navigation";
 
 // Component for Profile Navigation
 const NavProfile = () => {
   const queryClient = useQueryClient();
+  const router = useRouter();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const { data: userData, isLoading } = useGetCurrentUser();
   const { setUser } = useUser();
@@ -31,6 +33,7 @@ const NavProfile = () => {
     Cookies.remove("token");
     queryClient.removeQueries({ queryKey: ["currentUser"] });
     setIsLoggedIn(false);
+    router.push("/")
   };
 
   // Check if user is logged in by checking userData
