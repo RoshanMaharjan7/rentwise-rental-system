@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Textarea } from "../ui/textarea";
 import { useForm } from "react-hook-form";
 import {
@@ -36,6 +36,10 @@ import {
 } from "@/services/api/propertyApi";
 import { toast } from "react-hot-toast";
 import { useImageUpload } from "@/services/api/imageApi";
+import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from "react-leaflet";
+import "leaflet/dist/leaflet.css";
+import L from "leaflet";
+
 export interface PropertyFormData {
   _id?: string;
   title: string;
@@ -96,6 +100,16 @@ const PropertyForm = ({
   >([]);
   const [showResults, setShowResults] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
+  const [selectedLocation, setSelectedLocation] = useState<[number, number] | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<Array<{
+    place_name: string;
+    center: [number, number];
+  }>>([]);
+  const mapRef = useRef<L.Map>(null);
+  
+  // Kathmandu coordinates
+  const KATHMANDU_COORDS: [number, number] = [27.7172, 85.3240];
 
   const debouncedLocationSearch = useDebounce(locationSearch, 300);
 
@@ -112,6 +126,147 @@ const PropertyForm = ({
     setValue,
     watch,
   } = useForm<PropertyFormData>();
+
+  // Custom marker icon
+  const customIcon = new L.Icon({
+    iconUrl: "https://unpkg.com/leaflet@1.7.1/dist/images/marker-icon.png",
+    iconSize: [25, 41],
+    iconAnchor: [12, 41],
+    popupAnchor: [1, -34],
+  });
+
+  // Add search control to map
+  useEffect(() => {
+    if (!mapRef.current) return;
+
+    // Remove existing search control if any
+    const existingControl = document.querySelector('.maplibregl-ctrl-geocoder');
+    if (existingControl) {
+      existingControl.remove();
+    }
+
+    // Add MapTiler search control
+    const script = document.createElement('script');
+    script.src = 'https://cdn.maptiler.com/maplibregl-js/v2.4.0/maplibregl.js';
+    script.async = true;
+    script.onload = () => {
+      const style = document.createElement('link');
+      style.href = 'https://cdn.maptiler.com/maplibregl-js/v2.4.0/maplibregl.css';
+      style.rel = 'stylesheet';
+      document.head.appendChild(style);
+
+      const geocoderScript = document.createElement('script');
+      geocoderScript.src = 'https://cdn.maptiler.com/maplibregl-geocoder/v2.0.0/maplibregl-geocoder.js';
+      geocoderScript.async = true;
+      geocoderScript.onload = () => {
+        const geocoderStyle = document.createElement('link');
+        geocoderStyle.href = 'https://cdn.maptiler.com/maplibregl-geocoder/v2.0.0/maplibregl-geocoder.css';
+        geocoderStyle.rel = 'stylesheet';
+        document.head.appendChild(geocoderStyle);
+
+        // Initialize geocoder
+        const geocoder = new (window as any).maplibregl.Geocoder({
+          accessToken: 'NDag4CduMQAzO9ZY6KuJ',
+          mapboxgl: (window as any).maplibregl,
+          placeholder: 'Search for a place...',
+          marker: false,
+          map: mapRef.current
+        });
+
+        // Add geocoder to map
+        mapRef.current?.addControl(geocoder);
+
+        // Handle geocoder results
+        geocoder.on('result', (e: any) => {
+          const result = e.result;
+          const [lng, lat] = result.center;
+          setSelectedLocation([lat, lng]);
+          setValue("location", {
+            title: result.place_name,
+            lat: lat,
+            lng: lng,
+          });
+          setSearchQuery(result.place_name);
+
+          // Center map on selected location with animation
+          if (mapRef.current) {
+            mapRef.current.setView([lat, lng], 15, {
+              animate: true,
+              duration: 1
+            });
+          }
+        });
+
+        // Handle geocoder clear
+        geocoder.on('clear', () => {
+          setSelectedLocation(null);
+          setSearchQuery("");
+          setValue("location", {
+            title: "",
+            lat: KATHMANDU_COORDS[0],
+            lng: KATHMANDU_COORDS[1],
+          });
+        });
+      };
+      document.head.appendChild(geocoderScript);
+    };
+    document.head.appendChild(script);
+
+    // Cleanup function
+    return () => {
+      const existingControl = document.querySelector('.maplibregl-ctrl-geocoder');
+      if (existingControl) {
+        existingControl.remove();
+      }
+    };
+  }, [mapRef.current]);
+
+  // Update LocationMarker component
+  const LocationMarker = () => {
+    const map = useMap();
+    
+    useMapEvents({
+      async click(e) {
+        const { lat, lng } = e.latlng;
+        setSelectedLocation([lat, lng]);
+        
+        // Reverse geocode to get place name
+        try {
+          const response = await fetch(
+            `https://api.maptiler.com/geocoding/${lng},${lat}.json?key=NDag4CduMQAzO9ZY6KuJ`
+          );
+          const data = await response.json();
+
+          const placeName = data.features?.[0]?.place_name || `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+      
+          
+          setValue("location", {
+            title: placeName,
+            lat: lat,
+            lng: lng,
+          });
+          setSearchQuery(placeName);
+
+          // Center map on clicked location with animation
+          map.setView([lat, lng], 15, {
+            animate: true,
+            duration: 1
+          });
+        } catch (error) {
+          console.error("Error getting place name:", error);
+          setValue("location", {
+            title: `${lat.toFixed(6)}, ${lng.toFixed(6)}`,
+            lat: lat,
+            lng: lng,
+          });
+        }
+      },
+    });
+
+    return selectedLocation ? (
+      <Marker position={selectedLocation} icon={customIcon} />
+    ) : null;
+  };
 
   useEffect(() => {
     if (property?.data) {
@@ -133,6 +288,9 @@ const PropertyForm = ({
       setSelectedAmenities(property?.data?.amenities);
       setImages(property?.data?.images);
       setLocationSearch(property?.data?.location?.title);
+      if (property?.data?.location?.lat && property?.data?.location?.lng) {
+        setSelectedLocation([property.data.location.lat, property.data.location.lng]);
+      }
     }
   }, [property]);
 
@@ -192,7 +350,6 @@ const PropertyForm = ({
               { file },
               {
                 onSuccess: (data: any) => {
-                  console.log("data::", data);
                   resolve(data.secure_url); // Resolving with the image URL
                 },
                 onError: (error: any) => {
@@ -226,6 +383,46 @@ const PropertyForm = ({
       setValue("amenities", newAmenities);
       return newAmenities;
     });
+  };
+
+  const searchPlaces = async (query: string) => {
+    if (!query.trim()) {
+      setSearchResults([]);
+      return;
+    }
+
+    setIsSearching(true);
+    try {
+      const response = await fetch(
+        `https://api.maptiler.com/geocoding/${encodeURIComponent(
+          query
+        )}.json?key=NDag4CduMQAzO9ZY6KuJ&limit=5`
+      );
+      const data = await response.json();
+      setSearchResults(data.features || []);
+    } catch (error) {
+      console.error("Error searching places:", error);
+      toast.error("Failed to search places");
+    } finally {
+      setIsSearching(false);
+    }
+  };
+
+  const handlePlaceSelect = (place: { place_name: string; center: [number, number] }) => {
+
+    setSelectedLocation(place.center);
+    setValue("location", {
+      title: place.place_name,
+      lat: place.center[1],
+      lng: place.center[0],
+    });
+    setSearchQuery(place.place_name);
+    setSearchResults([]);
+    
+    // Center map on selected location
+    if (mapRef.current) {
+      mapRef.current.setView([place.center[1], place.center[0]], 15);
+    }
   };
 
   const onSubmit = async (data: PropertyFormData) => {
@@ -342,50 +539,69 @@ const PropertyForm = ({
         </div>
         <Separator />
 
-        <div className="space-y-2">
-          <Label htmlFor="location">Search Location</Label>
-          <div className="relative">
-            <Input
-              id="location"
-              placeholder="Enter location..."
-              value={locationSearch}
-              onChange={(e) => {
-                setLocationSearch(e.target.value);
-                setShowResults(true);
-              }}
-              onFocus={() => setShowResults(true)}
-              // onBlur={() => setShowResults(false)}
-              className="w-full"
-            />
-            {isSearching && (
-              <div className="absolute right-3 top-1/2 -translate-y-1/2">
-                <Loader2 className="h-4 w-4 animate-spin text-gray-500" />
-              </div>
+        <div className="space-y-4">
+          <div className="space-y-2">
+            <Label>Search Location</Label>
+            <div className="relative">
+              <Input
+                placeholder="Search for a place..."
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  searchPlaces(e.target.value);
+                }}
+                className="w-full"
+              />
+              {isSearching && (
+                <div className="absolute right-3 top-1/2 -translate-y-1/2">
+                  <Loader2 className="h-4 w-4 animate-spin text-gray-500" />
+                </div>
+              )}
+              {searchResults.length > 0 && (
+                <div className="absolute z-[1000] mt-1 w-full rounded-md bg-white shadow-lg">
+                  <ul className="max-h-60 overflow-auto py-1 text-base">
+                    {searchResults.map((place, index) => (
+                      <li
+                        key={index}
+                        className="cursor-pointer px-4 py-2 hover:bg-gray-100"
+                        onClick={() => handlePlaceSelect(place)}
+                      >
+                        {place.place_name}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="space-y-2">
+            <Label>Select Location on Map</Label>
+            <div className="h-[400px] w-full rounded-lg overflow-hidden border relative">
+              <MapContainer
+                center={selectedLocation || KATHMANDU_COORDS}
+                zoom={13}
+                style={{ height: "100%", width: "100%" }}
+                ref={mapRef}
+              >
+                <TileLayer
+                  url="https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=NDag4CduMQAzO9ZY6KuJ"
+                  attribution='<a href="https://www.maptiler.com/copyright/" target="_blank">&copy; MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">&copy; OpenStreetMap contributors</a>'
+                />
+                <LocationMarker />
+              </MapContainer>
+            </div>
+            {selectedLocation && (
+              <p className="text-sm text-muted-foreground">
+                Selected location: {searchQuery || `${selectedLocation[0].toFixed(6)}, ${selectedLocation[1].toFixed(6)}`}
+              </p>
             )}
-            {showResults && locationResults.length > 0 && (
-              <div className="absolute z-10 mt-1 w-full rounded-md bg-white shadow-lg">
-                <ul className="max-h-60 overflow-auto py-1 text-base">
-                  {locationResults.map((location, index) => (
-                    <li
-                      key={index}
-                      className="cursor-pointer px-4 py-2 hover:bg-gray-100"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        handleLocationSelect(location);
-                      }}
-                    >
-                      {location.display_name}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+            {errors.location && errors.location.title && (
+              <p className="text-sm text-red-600">
+                {errors.location.title.message}
+              </p>
             )}
           </div>
-          {errors.location && errors.location.title && (
-            <p className="text-sm text-red-600">
-              {errors.location.title.message}
-            </p>
-          )}
         </div>
       </div>
 
