@@ -30,7 +30,6 @@ const createProperty = async (req, res) => {
       !images ||
       !bannerImage ||
       !amenities ||
-      !negotiable ||
       !area
     ) {
       return res
@@ -46,7 +45,6 @@ const createProperty = async (req, res) => {
         .json({ error: "Access denied. No token provided" });
     }
 
-    console.log(user);
     const property = await new propertyModel({
       title,
       description,
@@ -95,7 +93,7 @@ const updatePropertyById = async (req, res) => {
       amenities,
       images,
       negotiable,
-      availability
+      availability,
     } = req.body;
 
     const user = req.user;
@@ -237,12 +235,109 @@ const getPropertiesByLandlordId = async (req, res) => {
 
 const getProperties = async (req, res) => {
   try {
-    const properties = await propertyModel.find({ availability: true });
+    // get query params
+    let {
+      search,
+      page,
+      limit,
+      sort,
+      minPrice,
+      maxPrice,
+      propertyType,
+      bedrooms,
+      bathrooms,
+      location,
+    } = req.query;
 
+    // if page or limit is not a number, set to 1 or 10 respectively
+    page = isNaN(Number(page)) ? 1 : Number(page);
+    limit = isNaN(Number(limit)) ? 10 : Number(limit);
+
+    // get total properties
+    const totalProperties = await propertyModel.countDocuments({
+      availability: true,
+    });
+
+    // get total pages
+    const totalPages = Math.ceil(totalProperties / limit);
+
+    // if page is greater than total pages, return bad request
+    if (page > totalPages) {
+      return res.status(StatusCodes.BAD_REQUEST).json({
+        success: false,
+        message: `Page number exceeds total number of pages: ${totalPages}`,
+        data: [],
+      });
+    }
+
+    // get filters
+    let filters = { availability: true };
+
+    // if search is provided, add to filters
+    if (search) {
+      filters.$or = [
+        { title: { $regex: search, $options: "i" } },
+        { "location.title": { $regex: search, $options: "i" } }, // Correct way
+      ];
+    }
+
+    // if location is provided, add to filters
+    if (location) {
+      filters.location = { $regex: location, $options: "i" };
+    }
+
+    // if minPrice and maxPrice are provided, add to filters
+    if (minPrice && maxPrice) {
+      filters.price = { $gte: minPrice, $lte: maxPrice };
+    } else {
+      if (minPrice) {
+        filters.price = { $gte: minPrice };
+      }
+
+      if (maxPrice) {
+        filters.price = { $lte: maxPrice };
+      }
+    }
+
+    if (propertyType) {
+      filters.type = propertyType;
+    }
+
+    // if bedrooms is provided, add to filters
+    if (bedrooms) {
+      if (bedrooms === "5+") {
+        filters.numBedrooms = { $gte: 5 };
+      } else {
+        filters.numBedrooms = Number(bedrooms);
+      }
+    }
+
+    if (bathrooms) {
+      if (bathrooms === "2+") {
+        filters.numBathrooms = { $gte: 2 };
+      } else {
+        filters.numBathrooms = Number(bathrooms);
+      }
+    }
+
+    // get properties
+    let properties = await propertyModel
+      .find(filters)
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .populate("landlord");
+
+    // return properties
     return res.status(StatusCodes.OK).json({
       success: true,
       message: "Properties found",
-      data: properties,
+      data: {
+        page,
+        limit,
+        totalPages,
+        totalProperties,
+        properties,
+      },
     });
   } catch (error) {
     return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
@@ -281,7 +376,7 @@ const getPropertyById = async (req, res) => {
         .json({ error: "Please provide property id" });
     }
 
-    const property = await propertyModel.findById(id);
+    const property = await propertyModel.findById(id).populate("landlord");
 
     if (!property) {
       return res
@@ -303,6 +398,34 @@ const getPropertyById = async (req, res) => {
   }
 };
 
+const getLatestProperties = async (req, res) => {
+  try {
+    const properties = await propertyModel
+      .find({ availability: true })
+      .sort({ createdAt: -1 })
+      .limit(6)
+      .populate("landlord");
+
+    if (!properties) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Properties not found" });
+    }
+
+    return res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Properties found",
+      data: properties,
+    });
+  } catch (error) {
+    return res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Properties not found",
+      error: error.message,
+    });
+  }
+};
+
 module.exports = {
   createProperty,
   getProperties,
@@ -312,4 +435,5 @@ module.exports = {
   getPropertiesByLandlordId,
   updatePropertyById,
   deletePropertyById,
+  getLatestProperties,
 };

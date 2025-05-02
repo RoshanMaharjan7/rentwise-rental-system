@@ -15,6 +15,7 @@ const corsOption = {
       "http://localhost:3001",
       "http://localhost:5173",
       "http://localhost:5174",
+      "https://rentwise-rental-system.vercel.app",
     ],
     Credential: true,
   };
@@ -42,3 +43,6 @@ app.get('/',(req, res)=>{
 app.listen(PORT,() => {
     console.log(`The server is running on http://localhost:${PORT}`)
 })
+
+// Export the app
+module.exports = app;

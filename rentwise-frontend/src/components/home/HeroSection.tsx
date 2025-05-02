@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import HeroFilters from "./HeroFilters";
 
 export function HeroSection() {
   return (
@@ -25,7 +26,7 @@ export function HeroSection() {
                   <ArrowRight className="h-4 w-4" />
                 </Button>
               </Link>
-              <Link href="/signup">
+              <Link href="/properties/list">
                 <Button variant="outline">List Your Property</Button>
               </Link>
             </div>
@@ -42,51 +43,7 @@ export function HeroSection() {
                   <h3 className="text-lg font-semibold mb-4">
                     Find Your Dream Rental
                   </h3>
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Location</label>
-                        <input
-                          type="text"
-                          placeholder="City, neighborhood..."
-                          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">
-                          Property Type
-                        </label>
-                        <select className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
-                          <option>Any</option>
-                          <option>Apartment</option>
-                          <option>House</option>
-                          <option>Commercial</option>
-                        </select>
-                      </div>
-                    </div>
-                    <div className="grid grid-cols-2 gap-4">
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Min Price</label>
-                        <input
-                          type="number"
-                          placeholder="$0"
-                          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                        />
-                      </div>
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium">Max Price</label>
-                        <input
-                          type="number"
-                          placeholder="$5000"
-                          className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
-                        />
-                      </div>
-                    </div>
-                    <Button className="w-full gap-1.5">
-                      <Search className="h-4 w-4" />
-                      Search Properties
-                    </Button>
-                  </div>
+                 <HeroFilters/>
                 </div>
               </div>
             </div>

@@ -1,5 +1,11 @@
 const mongoose = require("mongoose");
 
+const LocationSchema = new mongoose.Schema({
+  title: { type: String, required: true },
+  lat: { type: Number, required: true },
+  lng: { type: Number, required: true },
+});
+
 const PropertySchema = new mongoose.Schema(
   {
     landlord: {
@@ -11,12 +17,11 @@ const PropertySchema = new mongoose.Schema(
     description: { type: String },
     type: {
       type: String,
-      enum: ["room", "apartment", "commercial"],
       required: true,
     },
     price: { type: Number, required: true },
     securityDeposit: { type: Number, required: true },
-    location: { type: String, required: true },
+    location: { type: LocationSchema, required: true },
     area: { type: Number, required: true },
     amenities: [{ type: String }],
     numBedrooms: {
