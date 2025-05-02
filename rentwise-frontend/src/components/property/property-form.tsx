@@ -137,7 +137,7 @@ const PropertyForm = ({
 
   // Add search control to map
   useEffect(() => {
-    if (!mapRef.current) return;
+    if (!mapRef.current || typeof window === 'undefined') return;
 
     // Remove existing search control if any
     const existingControl = document.querySelector('.maplibregl-ctrl-geocoder');
@@ -145,72 +145,86 @@ const PropertyForm = ({
       existingControl.remove();
     }
 
-    // Add MapTiler search control
-    const script = document.createElement('script');
-    script.src = 'https://cdn.maptiler.com/maplibregl-js/v2.4.0/maplibregl.js';
-    script.async = true;
-    script.onload = () => {
-      const style = document.createElement('link');
-      style.href = 'https://cdn.maptiler.com/maplibregl-js/v2.4.0/maplibregl.css';
-      style.rel = 'stylesheet';
-      document.head.appendChild(style);
+    // Load MapTiler scripts
+    const loadMapTiler = () => {
+      return new Promise<void>((resolve, reject) => {
+        // Load MapTiler GL JS
+        const script = document.createElement('script');
+        script.src = 'https://cdn.maptiler.com/maplibregl-js/v2.4.0/maplibregl.js';
+        script.async = true;
+        script.onload = () => {
+          const style = document.createElement('link');
+          style.href = 'https://cdn.maptiler.com/maplibregl-js/v2.4.0/maplibregl.css';
+          style.rel = 'stylesheet';
+          document.head.appendChild(style);
 
-      const geocoderScript = document.createElement('script');
-      geocoderScript.src = 'https://cdn.maptiler.com/maplibregl-geocoder/v2.0.0/maplibregl-geocoder.js';
-      geocoderScript.async = true;
-      geocoderScript.onload = () => {
-        const geocoderStyle = document.createElement('link');
-        geocoderStyle.href = 'https://cdn.maptiler.com/maplibregl-geocoder/v2.0.0/maplibregl-geocoder.css';
-        geocoderStyle.rel = 'stylesheet';
-        document.head.appendChild(geocoderStyle);
+          // Load MapTiler Geocoder
+          const geocoderScript = document.createElement('script');
+          geocoderScript.src = 'https://cdn.maptiler.com/maplibregl-geocoder/v2.0.0/maplibregl-geocoder.js';
+          geocoderScript.async = true;
+          geocoderScript.onload = () => {
+            const geocoderStyle = document.createElement('link');
+            geocoderStyle.href = 'https://cdn.maptiler.com/maplibregl-geocoder/v2.0.0/maplibregl-geocoder.css';
+            geocoderStyle.rel = 'stylesheet';
+            document.head.appendChild(geocoderStyle);
 
-        // Initialize geocoder
-        const geocoder = new (window as any).maplibregl.Geocoder({
-          accessToken: 'NDag4CduMQAzO9ZY6KuJ',
-          mapboxgl: (window as any).maplibregl,
-          placeholder: 'Search for a place...',
-          marker: false,
-          map: mapRef.current
-        });
-
-        // Add geocoder to map
-        mapRef.current?.addControl(geocoder);
-
-        // Handle geocoder results
-        geocoder.on('result', (e: any) => {
-          const result = e.result;
-          const [lng, lat] = result.center;
-          setSelectedLocation([lat, lng]);
-          setValue("location", {
-            title: result.place_name,
-            lat: lat,
-            lng: lng,
-          });
-          setSearchQuery(result.place_name);
-
-          // Center map on selected location with animation
-          if (mapRef.current) {
-            mapRef.current.setView([lat, lng], 15, {
-              animate: true,
-              duration: 1
+            // Initialize geocoder
+            const geocoder = new (window as any).maplibregl.Geocoder({
+              accessToken: 'NDag4CduMQAzO9ZY6KuJ',
+              mapboxgl: (window as any).maplibregl,
+              placeholder: 'Search for a place...',
+              marker: false,
+              map: mapRef.current
             });
-          }
-        });
 
-        // Handle geocoder clear
-        geocoder.on('clear', () => {
-          setSelectedLocation(null);
-          setSearchQuery("");
-          setValue("location", {
-            title: "",
-            lat: KATHMANDU_COORDS[0],
-            lng: KATHMANDU_COORDS[1],
-          });
-        });
-      };
-      document.head.appendChild(geocoderScript);
+            // Add geocoder to map
+            mapRef.current?.addControl(geocoder);
+
+            // Handle geocoder results
+            geocoder.on('result', (e: any) => {
+              const result = e.result;
+              const [lng, lat] = result.center;
+              setSelectedLocation([lat, lng]);
+              setValue("location", {
+                title: result.place_name,
+                lat: lat,
+                lng: lng,
+              });
+              setSearchQuery(result.place_name);
+
+              // Center map on selected location with animation
+              if (mapRef.current) {
+                mapRef.current.setView([lat, lng], 15, {
+                  animate: true,
+                  duration: 1
+                });
+              }
+            });
+
+            // Handle geocoder clear
+            geocoder.on('clear', () => {
+              setSelectedLocation(null);
+              setSearchQuery("");
+              setValue("location", {
+                title: "",
+                lat: KATHMANDU_COORDS[0],
+                lng: KATHMANDU_COORDS[1],
+              });
+            });
+
+            resolve();
+          };
+          geocoderScript.onerror = reject;
+          document.head.appendChild(geocoderScript);
+        };
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
     };
-    document.head.appendChild(script);
+
+    loadMapTiler().catch(error => {
+      console.error('Error loading MapTiler:', error);
+    });
 
     // Cleanup function
     return () => {
