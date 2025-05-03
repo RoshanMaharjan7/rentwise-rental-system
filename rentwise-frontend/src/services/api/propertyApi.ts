@@ -3,6 +3,17 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { Filters } from "@/components/property/SearchFilters";
 import { PropertyFormData } from "@/components/property/property-form";
 
+
+export const useGetAllProperties = () => {
+  return useQuery({
+    queryKey: ["all-properties"],
+    queryFn: async () => {
+      const response = await API.get(`/properties`);
+      return response.data
+    }
+  })
+}
+
 // function to get properties
 export const useGetProperties = ({ filters }: { filters: Filters }) => {
   return useQuery({
