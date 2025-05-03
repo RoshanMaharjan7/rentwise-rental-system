@@ -1,14 +1,18 @@
+'use client'
+
 import { Button } from "@/components/ui/button";
 import { ArrowLeft } from "lucide-react";
 import React from "react";
 import Link from "next/link";
-import PropertyForm from "@/components/property/property-form";
-const EditProperty = async ({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) => {
-  const { id } = await params;
+import dynamic from "next/dynamic";
+import { useParams } from "next/navigation";
+
+const PropertyForm = dynamic(() => import('@/components/property/property-form'), {
+  ssr: false,
+});
+
+const EditProperty =  () => {
+  const { id } = useParams();
   return (
     <>
       <div className="flex items-center gap-2">
@@ -20,7 +24,7 @@ const EditProperty = async ({
         </Button>
         <h1 className="text-2xl font-bold text-text-theme">Edit Property</h1>
       </div>
-      <PropertyForm className="mt-8" propertyId={id} />
+      <PropertyForm className="mt-8" propertyId={id as string} />
     </>
   );
 };

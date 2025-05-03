@@ -32,3 +32,14 @@ export const useGetMyProperties = () => {
         },
     })
 }
+
+
+export const useGetAllUsers = () => {
+    return useQuery({
+        queryKey: ["all-users"],
+        queryFn:async () => {
+            const response = await API.get(`/users`)
+            return response.data
+        },
+    })
+}

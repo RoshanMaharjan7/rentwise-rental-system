@@ -1,8 +1,14 @@
+'use client'
+
 import { Button } from '@/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
 import React from 'react'
 import Link from 'next/link'
-import PropertyForm from '@/components/property/property-form'
+import dynamic from 'next/dynamic';
+
+const PropertyForm = dynamic(() => import('@/components/property/property-form'), {
+  ssr: false,
+});
 const ListNewProperty = () => {
   return (
     <>

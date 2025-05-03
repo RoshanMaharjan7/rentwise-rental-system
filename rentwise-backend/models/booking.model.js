@@ -30,9 +30,8 @@ const BookingSchema = new mongoose.Schema(
       default: "",
     },
     prefferedContact: {
-      type: String,
-      enum: ["email", "phone"],
-      default: "email",
+      type: [String],
+      default: ["email"],
     },
   },
   { timestamps: true }
