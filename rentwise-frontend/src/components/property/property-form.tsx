@@ -6,6 +6,7 @@ import { useForm } from "react-hook-form";
 import {
   Building,
   ImagePlus,
+  Info,
   Loader2,
   LoaderCircle,
   MapPin,
@@ -36,9 +37,21 @@ import {
 } from "@/services/api/propertyApi";
 import { toast } from "react-hot-toast";
 import { useImageUpload } from "@/services/api/imageApi";
-import { MapContainer, TileLayer, Marker, useMapEvents, useMap } from "react-leaflet";
+import {
+  MapContainer,
+  TileLayer,
+  Marker,
+  useMapEvents,
+  useMap,
+} from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "../ui/tooltip";
 
 export interface PropertyFormData {
   _id?: string;
@@ -100,16 +113,20 @@ const PropertyForm = ({
   >([]);
   const [showResults, setShowResults] = useState(false);
   const [isSearching, setIsSearching] = useState(false);
-  const [selectedLocation, setSelectedLocation] = useState<[number, number] | null>(null);
+  const [selectedLocation, setSelectedLocation] = useState<
+    [number, number] | null
+  >(null);
   const [searchQuery, setSearchQuery] = useState("");
-  const [searchResults, setSearchResults] = useState<Array<{
-    place_name: string;
-    center: [number, number];
-  }>>([]);
+  const [searchResults, setSearchResults] = useState<
+    Array<{
+      place_name: string;
+      center: [number, number];
+    }>
+  >([]);
   const mapRef = useRef<L.Map>(null);
-  
+
   // Kathmandu coordinates
-  const KATHMANDU_COORDS: [number, number] = [27.7172, 85.3240];
+  const KATHMANDU_COORDS: [number, number] = [27.7172, 85.324];
 
   const debouncedLocationSearch = useDebounce(locationSearch, 300);
 
@@ -137,10 +154,10 @@ const PropertyForm = ({
 
   // Add search control to map
   useEffect(() => {
-    if (!mapRef.current || typeof window === 'undefined') return;
+    if (!mapRef.current || typeof window === "undefined") return;
 
     // Remove existing search control if any
-    const existingControl = document.querySelector('.maplibregl-ctrl-geocoder');
+    const existingControl = document.querySelector(".maplibregl-ctrl-geocoder");
     if (existingControl) {
       existingControl.remove();
     }
@@ -149,39 +166,43 @@ const PropertyForm = ({
     const loadMapTiler = () => {
       return new Promise<void>((resolve, reject) => {
         // Load MapTiler GL JS
-        const script = document.createElement('script');
-        script.src = 'https://cdn.maptiler.com/maplibregl-js/v2.4.0/maplibregl.js';
+        const script = document.createElement("script");
+        script.src =
+          "https://cdn.maptiler.com/maplibregl-js/v2.4.0/maplibregl.js";
         script.async = true;
         script.onload = () => {
-          const style = document.createElement('link');
-          style.href = 'https://cdn.maptiler.com/maplibregl-js/v2.4.0/maplibregl.css';
-          style.rel = 'stylesheet';
+          const style = document.createElement("link");
+          style.href =
+            "https://cdn.maptiler.com/maplibregl-js/v2.4.0/maplibregl.css";
+          style.rel = "stylesheet";
           document.head.appendChild(style);
 
           // Load MapTiler Geocoder
-          const geocoderScript = document.createElement('script');
-          geocoderScript.src = 'https://cdn.maptiler.com/maplibregl-geocoder/v2.0.0/maplibregl-geocoder.js';
+          const geocoderScript = document.createElement("script");
+          geocoderScript.src =
+            "https://cdn.maptiler.com/maplibregl-geocoder/v2.0.0/maplibregl-geocoder.js";
           geocoderScript.async = true;
           geocoderScript.onload = () => {
-            const geocoderStyle = document.createElement('link');
-            geocoderStyle.href = 'https://cdn.maptiler.com/maplibregl-geocoder/v2.0.0/maplibregl-geocoder.css';
-            geocoderStyle.rel = 'stylesheet';
+            const geocoderStyle = document.createElement("link");
+            geocoderStyle.href =
+              "https://cdn.maptiler.com/maplibregl-geocoder/v2.0.0/maplibregl-geocoder.css";
+            geocoderStyle.rel = "stylesheet";
             document.head.appendChild(geocoderStyle);
 
             // Initialize geocoder
             const geocoder = new (window as any).maplibregl.Geocoder({
-              accessToken: 'NDag4CduMQAzO9ZY6KuJ',
+              accessToken: "NDag4CduMQAzO9ZY6KuJ",
               mapboxgl: (window as any).maplibregl,
-              placeholder: 'Search for a place...',
+              placeholder: "Search for a place...",
               marker: false,
-              map: mapRef.current
+              map: mapRef.current,
             });
 
             // Add geocoder to map
             mapRef.current?.addControl(geocoder);
 
             // Handle geocoder results
-            geocoder.on('result', (e: any) => {
+            geocoder.on("result", (e: any) => {
               const result = e.result;
               const [lng, lat] = result.center;
               setSelectedLocation([lat, lng]);
@@ -196,13 +217,13 @@ const PropertyForm = ({
               if (mapRef.current) {
                 mapRef.current.setView([lat, lng], 15, {
                   animate: true,
-                  duration: 1
+                  duration: 1,
                 });
               }
             });
 
             // Handle geocoder clear
-            geocoder.on('clear', () => {
+            geocoder.on("clear", () => {
               setSelectedLocation(null);
               setSearchQuery("");
               setValue("location", {
@@ -222,13 +243,15 @@ const PropertyForm = ({
       });
     };
 
-    loadMapTiler().catch(error => {
-      console.error('Error loading MapTiler:', error);
+    loadMapTiler().catch((error) => {
+      console.error("Error loading MapTiler:", error);
     });
 
     // Cleanup function
     return () => {
-      const existingControl = document.querySelector('.maplibregl-ctrl-geocoder');
+      const existingControl = document.querySelector(
+        ".maplibregl-ctrl-geocoder"
+      );
       if (existingControl) {
         existingControl.remove();
       }
@@ -238,12 +261,12 @@ const PropertyForm = ({
   // Update LocationMarker component
   const LocationMarker = () => {
     const map = useMap();
-    
+
     useMapEvents({
       async click(e) {
         const { lat, lng } = e.latlng;
         setSelectedLocation([lat, lng]);
-        
+
         // Reverse geocode to get place name
         try {
           const response = await fetch(
@@ -251,9 +274,10 @@ const PropertyForm = ({
           );
           const data = await response.json();
 
-          const placeName = data.features?.[0]?.place_name || `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
-      
-          
+          const placeName =
+            data.features?.[0]?.place_name ||
+            `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+
           setValue("location", {
             title: placeName,
             lat: lat,
@@ -264,7 +288,7 @@ const PropertyForm = ({
           // Center map on clicked location with animation
           map.setView([lat, lng], 15, {
             animate: true,
-            duration: 1
+            duration: 1,
           });
         } catch (error) {
           console.error("Error getting place name:", error);
@@ -303,7 +327,10 @@ const PropertyForm = ({
       setImages(property?.data?.images);
       setLocationSearch(property?.data?.location?.title);
       if (property?.data?.location?.lat && property?.data?.location?.lng) {
-        setSelectedLocation([property.data.location.lat, property.data.location.lng]);
+        setSelectedLocation([
+          property.data.location.lat,
+          property.data.location.lng,
+        ]);
       }
     }
   }, [property]);
@@ -422,8 +449,10 @@ const PropertyForm = ({
     }
   };
 
-  const handlePlaceSelect = (place: { place_name: string; center: [number, number] }) => {
-
+  const handlePlaceSelect = (place: {
+    place_name: string;
+    center: [number, number];
+  }) => {
     setSelectedLocation(place.center);
     setValue("location", {
       title: place.place_name,
@@ -432,7 +461,7 @@ const PropertyForm = ({
     });
     setSearchQuery(place.place_name);
     setSearchResults([]);
-    
+
     // Center map on selected location
     if (mapRef.current) {
       mapRef.current.setView([place.center[1], place.center[0]], 15);
@@ -607,7 +636,11 @@ const PropertyForm = ({
             </div>
             {selectedLocation && (
               <p className="text-sm text-muted-foreground">
-                Selected location: {searchQuery || `${selectedLocation[0].toFixed(6)}, ${selectedLocation[1].toFixed(6)}`}
+                Selected location:{" "}
+                {searchQuery ||
+                  `${selectedLocation[0].toFixed(
+                    6
+                  )}, ${selectedLocation[1].toFixed(6)}`}
               </p>
             )}
             {errors.location && errors.location.title && (
@@ -756,7 +789,19 @@ const PropertyForm = ({
 
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
-            <Label htmlFor="rent">Monthly Rent ($)</Label>
+            <Label htmlFor="rent">
+              Monthly Rent (Rs.)
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info size={20} />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>The amount should be paid monthly by the tenant.</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </Label>
             <Input
               id="rent"
               type="number"
@@ -772,7 +817,19 @@ const PropertyForm = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="deposit">Security Deposit ($)</Label>
+            <Label htmlFor="deposit">
+              Security Deposit (Rs.){" "}
+              <TooltipProvider>
+                <Tooltip>
+                  <TooltipTrigger>
+                    <Info size={20} />
+                  </TooltipTrigger>
+                  <TooltipContent>
+                    <p>Tenant must pay the amount before moving in.</p>
+                  </TooltipContent>
+                </Tooltip>
+              </TooltipProvider>
+            </Label>
             <Input
               id="deposit"
               type="number"
