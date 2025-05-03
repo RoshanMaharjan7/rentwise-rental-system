@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Calendar, Loader2 } from "lucide-react"
 import { useForm } from "react-hook-form"
+import { Checkbox } from "@/components/ui/checkbox"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
@@ -28,7 +29,7 @@ interface BookingFormData {
   visitDate: string
   prefferedTime: string
   information: string
-  prefferedContact: "email" | "phone"
+  prefferedContact: string[]
 }
 
 
@@ -57,12 +58,13 @@ export function BookingCard({ property }: { property: any }) {
     handleSubmit,
     setValue,
     formState: { errors },
+    watch
   } = useForm<BookingFormData>({
     defaultValues: {
       visitDate: "",
       prefferedTime: "",
       information: "",
-      prefferedContact: "email",
+      prefferedContact: ["email"],
     }
   })
 
@@ -91,7 +93,7 @@ export function BookingCard({ property }: { property: any }) {
   return (
     <Card className="font-poppins">
       <CardHeader>
-        <CardTitle className="text-2xl font-bold">${property.price}</CardTitle>
+        <CardTitle className="text-2xl font-bold">Rs. {property.price}</CardTitle>
         <CardDescription>per month</CardDescription>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -103,7 +105,7 @@ export function BookingCard({ property }: { property: any }) {
         <div className="space-y-2">
           <div className="flex justify-between text-sm">
             <span>Security Deposit</span>
-            <span className="font-medium">${property.price}</span>
+            <span className="font-medium">Rs. {property.price}</span>
           </div>
         </div>
         { !isBookingAlreadyRequested ? <Dialog open={isBookingDialogOpen} onOpenChange={setIsBookingDialogOpen}>
@@ -160,20 +162,38 @@ export function BookingCard({ property }: { property: any }) {
               </div>
               <div className="space-y-2">
                 <Label>Preferred Contact Method</Label>
-                <RadioGroup
-                  defaultValue="email"
-                  onValueChange={(value) => setValue("prefferedContact", value as "email" | "phone")}
-                  className="flex gap-4"
-                >
+                <div className="flex gap-4">
                   <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="email" id="contact-email" />
+                    <Checkbox
+                      id="contact-email"
+                      checked={watch("prefferedContact")?.includes("email")}
+                      onCheckedChange={(checked) => {
+                        const current = watch("prefferedContact") || [];
+                        if (checked) {
+                          setValue("prefferedContact", [...current, "email"]);
+                        } else {
+                          setValue("prefferedContact", current.filter((item) => item !== "email"));
+                        }
+                      }}
+                    />
                     <Label htmlFor="contact-email">Email</Label>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <RadioGroupItem value="phone" id="contact-phone" />
+                    <Checkbox
+                      id="contact-phone"
+                      checked={watch("prefferedContact")?.includes("phone")}
+                      onCheckedChange={(checked) => {
+                        const current = watch("prefferedContact") || [];
+                        if (checked) {
+                          setValue("prefferedContact", [...current, "phone"]);
+                        } else {
+                          setValue("prefferedContact", current.filter((item) => item !== "phone"));
+                        }
+                      }}
+                    />
                     <Label htmlFor="contact-phone">Phone</Label>
                   </div>
-                </RadioGroup>
+                </div>
                 {errors.prefferedContact && (
                   <p className="text-sm text-red-600">{errors.prefferedContact.message}</p>
                 )}

@@ -41,7 +41,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
             >
               {property.type.charAt(0).toUpperCase() + property.type.slice(1)}
             </Badge>
-            <span className="text-lg font-bold text-primary">${property.price}/mo</span>
+            <span className="text-lg font-bold text-primary">Rs. {property.price}/month</span>
           </div>
           <Link href={`/properties/${property._id}`}>
             <CardTitle className="mt-2 text-lg hover:underline">{property.title}</CardTitle>
@@ -54,12 +54,12 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
             <div className="flex items-center gap-2">
               <div className="flex items-center">
                 <Home className="mr-1 h-3 w-3" />
-                {property.numBedrooms} {property.numBedrooms === 1 ? "bed" : "beds"}
+                {property.numBedrooms} {property.numBedrooms === 1 ? "BHK" : "BHK"}
               </div>
-              <div className="flex items-center">
+              {/* <div className="flex items-center">
                 <Building className="mr-1 h-3 w-3" />
                 {property.numBathrooms} {property.numBathrooms === 1 ? "bath" : "baths"}
-              </div>
+              </div> */}
               <div>{property.area} ft²</div>
             </div>
           </div>
@@ -93,7 +93,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
               <Badge variant={property.featured ? "default" : "outline"}>
                 {property.type.charAt(0).toUpperCase() + property.type.slice(1)}
               </Badge>
-              <span className="text-lg font-bold text-primary">${property.price}/mo</span>
+              <span className="text-lg font-bold text-primary">Rs. {property.price}/month</span>
             </div>
             <Link href={`/properties/${property._id}`}>
               <CardTitle className="mt-2 text-lg hover:underline">{property.title}</CardTitle>
@@ -106,12 +106,12 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
             <div className="mt-3 flex items-center gap-4 text-sm">
               <div className="flex items-center">
                 <Home className="mr-1 h-3 w-3" />
-                {property.numBedrooms} {property.numBedrooms === 1 ? "bed" : "beds"}
+                {property.numBedrooms} {property.numBedrooms === 1 ? "BHK" : "BHK"}
               </div>
-              <div className="flex items-center">
+              {/* <div className="flex items-center">
                 <Building className="mr-1 h-3 w-3" />
                 {property.numBathrooms} {property.numBathrooms === 1 ? "bath" : "baths"}
-              </div>
+              </div> */}
               <div>{property.area} ft²</div>
             </div>
             <div className="mt-4 flex items-center gap-2">
