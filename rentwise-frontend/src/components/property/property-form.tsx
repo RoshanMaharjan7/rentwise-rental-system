@@ -391,7 +391,7 @@ const PropertyForm = ({
               { file },
               {
                 onSuccess: (data: any) => {
-                  resolve(data.secure_url); // Resolving with the image URL
+                  resolve(data.secure_url);// Resolving with the image URL
                 },
                 onError: (error: any) => {
                   toast.error(error.message || "Something went wrong");
