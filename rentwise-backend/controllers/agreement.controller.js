@@ -1,0 +1,121 @@
+const agreementModel = require("../models/agreement.model.js");
+const { StatusCodes } = require("http-status-codes");
+
+const createAgreement = async (req, res) => {
+  try {
+    const {
+      bookingId,
+      propertyId,
+      tenantName,
+      tenantAddress,
+      landlordName,
+      landlordAddress,
+      monthlyRent,
+      securityDeposit,
+      propertyDescription,
+      leaseStartDate,
+      leaseEndDate,
+    } = req.body;
+
+    if (
+      !bookingId ||
+      !propertyId ||
+      !tenantName ||
+      !tenantAddress ||
+      !landlordName ||
+      !landlordAddress ||
+      !monthlyRent ||
+      !securityDeposit ||
+      !propertyDescription ||
+      !leaseStartDate ||
+      !leaseEndDate
+    ) {
+      return res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ error: "Please fill in all fields" });
+    }
+
+    const agreement = await agreementModel.create({
+      bookingId,
+      propertyId,
+      tenantName,
+      tenantAddress,
+      landlordName,
+      landlordAddress,
+      monthlyRent,
+      securityDeposit,
+      propertyDescription,
+      leaseStartDate,
+      leaseEndDate,
+    });
+
+    res.status(StatusCodes.CREATED).json({
+      success: true,
+      message: "Agreement created successfully",
+      agreement,
+    });
+  } catch (error) {
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Error creating agreement",
+      error,
+    });
+  }
+};
+
+const getAgreementById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const agreement = await agreementModel.findById(id);
+
+    if (!agreement) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Agreement not found" });
+    }
+
+    res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Agreement retrieved successfully",
+      agreement,
+    });
+  } catch (error) {
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Error retrieving agreement",
+      error,
+    });
+  }
+};
+
+const getAllAgreements = async (req, res) => {
+  try {
+    const agreements = await agreementModel.find({});
+
+    if (agreements.length === 0) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "No agreements found" });
+    }
+
+    res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Agreements retrieved successfully",
+      agreements,
+    });
+  } catch (error) {
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Error retrieving agreements",
+      error,
+    });
+  }
+};
+
+
+module.exports = {  
+    createAgreement,
+    getAgreementById,
+    getAllAgreements,
+    };
