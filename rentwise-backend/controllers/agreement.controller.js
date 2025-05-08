@@ -13,8 +13,11 @@ const createAgreement = async (req, res) => {
       monthlyRent,
       securityDeposit,
       propertyDescription,
+      propertyAddress,
       leaseStartDate,
       leaseEndDate,
+      tenantSignature,
+      landlordSignature,
     } = req.body;
 
     if (
@@ -28,7 +31,10 @@ const createAgreement = async (req, res) => {
       !securityDeposit ||
       !propertyDescription ||
       !leaseStartDate ||
-      !leaseEndDate
+      !leaseEndDate ||
+      !propertyAddress ||
+      !tenantSignature ||
+      !landlordSignature
     ) {
       return res
         .status(StatusCodes.BAD_REQUEST)
@@ -47,6 +53,9 @@ const createAgreement = async (req, res) => {
       propertyDescription,
       leaseStartDate,
       leaseEndDate,
+      propertyAddress,
+      tenantSignature,
+      landlordSignature,
     });
 
     res.status(StatusCodes.CREATED).json({
@@ -55,6 +64,7 @@ const createAgreement = async (req, res) => {
       agreement,
     });
   } catch (error) {
+    console.error("Error creating agreement:", error);
     res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
       success: false,
       message: "Error creating agreement",
@@ -113,9 +123,8 @@ const getAllAgreements = async (req, res) => {
   }
 };
 
-
-module.exports = {  
-    createAgreement,
-    getAgreementById,
-    getAllAgreements,
-    };
+module.exports = {
+  createAgreement,
+  getAgreementById,
+  getAllAgreements,
+};
