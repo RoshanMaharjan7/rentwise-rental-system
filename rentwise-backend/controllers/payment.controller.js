@@ -13,10 +13,16 @@ const { StatusCodes } = require("http-status-codes");
 
     const payments = await paymentModel.find({ tenantId });
 
-    if (!payments || payments.length === 0) {
+    if (!payments) {
       return res
         .status(StatusCodes.NOT_FOUND)
         .json({ error: "No payments found for this tenant" });
+    }
+
+    if (payments.length === 0) {
+      return res
+        .status(StatusCodes.OK)
+        .json([]);
     }
 
     return res.status(StatusCodes.OK).json(payments);
@@ -40,10 +46,16 @@ const { StatusCodes } = require("http-status-codes");
 
     const payments = await paymentModel.find({ landlordId });
 
-    if (!payments || payments.length === 0) {
+    if (!payments) {
       return res
         .status(StatusCodes.NOT_FOUND)
         .json({ error: "No payments found for this landlord" });
+    }
+
+    if (payments.length === 0) {
+      return res
+        .status(StatusCodes.OK)
+        .json([]);
     }
 
     return res.status(StatusCodes.OK).json(payments);
