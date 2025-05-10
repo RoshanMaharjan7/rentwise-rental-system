@@ -142,6 +142,7 @@ const PropertyForm = ({
     formState: { errors },
     setValue,
     watch,
+    reset
   } = useForm<PropertyFormData>();
 
   // Custom marker icon
@@ -326,6 +327,7 @@ const PropertyForm = ({
       setSelectedAmenities(property?.data?.amenities);
       setImages(property?.data?.images);
       setLocationSearch(property?.data?.location?.title);
+      setSearchQuery(property?.data?.location?.title)
       if (property?.data?.location?.lat && property?.data?.location?.lng) {
         setSelectedLocation([
           property.data.location.lat,
@@ -497,6 +499,7 @@ const PropertyForm = ({
       createProperty(postData, {
         onSuccess: () => {
           toast.success("Property created successfully");
+          reset();
         },
         onError: (error) => {
           toast.error(error.message || "Something went wrong");
@@ -624,7 +627,7 @@ const PropertyForm = ({
               <MapContainer
                 center={selectedLocation || KATHMANDU_COORDS}
                 zoom={13}
-                style={{ height: "100%", width: "100%" }}
+                style={{ height: "100%", width: "100%", zIndex:10 }}
                 ref={mapRef}
               >
                 <TileLayer

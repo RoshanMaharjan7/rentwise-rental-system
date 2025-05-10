@@ -7,11 +7,14 @@ import { BookingCard } from "./booking-card";
 import LandlordInfo from "./landlord-info";
 import PropertyInfo from "./property-info";
 import PropertyTabs from "./property-tabs";
+import { LoaderCircle } from "lucide-react";
 // DetailSection component is used to display the property details on the detail page
 const DetailSection = ({ propertyId }: { propertyId: string }) => {
   const { data: property, isLoading, error } = useGetPropertyById(propertyId);
 
-  if (isLoading) return <div>Loading...</div>;
+  if (isLoading) return <div className="flex items-center justify-center w-full h-[80vh]">
+  <LoaderCircle className="h-20 w-20 animate-spin text-muted-foreground" />
+</div>;
   if (error) return <div>Error: {error.message}</div>;
 
   return (

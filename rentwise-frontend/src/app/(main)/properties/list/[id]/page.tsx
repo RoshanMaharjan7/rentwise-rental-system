@@ -1,7 +1,7 @@
 'use client'
 
 import { Button } from "@/components/ui/button";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, LoaderCircle } from "lucide-react";
 import React from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -9,6 +9,11 @@ import { useParams } from "next/navigation";
 
 const PropertyForm = dynamic(() => import('@/components/property/property-form'), {
   ssr: false,
+  loading: () => (
+    <div className="flex items-center justify-center w-full h-[80vh]">
+      <LoaderCircle className="h-20 w-20 animate-spin text-muted-foreground" />
+    </div>
+  ),
 });
 
 const EditProperty =  () => {
