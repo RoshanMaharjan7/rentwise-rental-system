@@ -73,6 +73,14 @@ const NavProfile = () => {
           <DropdownMenuContent className="font-poppins">
             <DropdownMenuLabel>My Account</DropdownMenuLabel>
             <DropdownMenuSeparator />
+           {userData?.data?.email === "roshanmaharjan678@gmail.com" && <DropdownMenuItem>
+              <Link
+                href="/admin/users"
+                className="font-medium hover:cursor-pointer"
+              >
+                Dashboard
+              </Link>
+            </DropdownMenuItem>}
             <DropdownMenuItem>
               <Link
                 href="/profile"

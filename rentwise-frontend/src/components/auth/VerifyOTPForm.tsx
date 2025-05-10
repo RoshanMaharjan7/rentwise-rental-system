@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useVerifyOtp, useResendOtp } from "@/services/api/authApi";
 import toast from "react-hot-toast";
+import Cookies from "js-cookie";
 
 const VerifyOTPForm = ({
   setIsVerified,
@@ -127,7 +128,8 @@ const VerifyOTPForm = ({
           toast.success("OTP verified successfully");
           setIsVerified(true);
           setTimeout(() => {
-            router.push("/auth/login");
+            Cookies.set("token", resData.token, { expires: 7 });
+            router.push("/");
           }, 2000);
         },
         onError: (error) => {
