@@ -537,6 +537,7 @@ const PropertyForm = ({
           <div className="space-y-2">
             <Label htmlFor="type">Property Type</Label>
             <Select
+              defaultValue={watch("type")}
               value={watch("type")}
               onValueChange={(value) =>
                 setValue(
@@ -667,6 +668,7 @@ const PropertyForm = ({
           <div className="space-y-2">
             <Label htmlFor="bedrooms">Bedrooms</Label>
             <Select
+              defaultValue={watch("numBedrooms")?.toString()}
               value={watch("numBedrooms")?.toString()}
               onValueChange={(value) =>
                 setValue("numBedrooms", parseInt(value))
@@ -687,6 +689,7 @@ const PropertyForm = ({
           <div className="space-y-2">
             <Label htmlFor="hallways">Hallways</Label>
             <Select
+            defaultValue={watch("numHallways")?.toString()}
               value={watch("numHallways")?.toString()}
               onValueChange={(value) =>
                 setValue("numHallways", parseInt(value))
@@ -708,6 +711,7 @@ const PropertyForm = ({
           <div className="space-y-2">
             <Label htmlFor="bathrooms">Bathrooms</Label>
             <Select
+              defaultValue={watch("numBathrooms")?.toString()}
               value={watch("numBathrooms")?.toString()}
               onValueChange={(value) =>
                 setValue("numBathrooms", parseInt(value))
@@ -718,11 +722,10 @@ const PropertyForm = ({
               </SelectTrigger>
               <SelectContent>
                 <SelectItem value="1">1</SelectItem>
-                <SelectItem value="1.5">1.5</SelectItem>
                 <SelectItem value="2">2</SelectItem>
-                <SelectItem value="2.5">2.5</SelectItem>
                 <SelectItem value="3">3</SelectItem>
-                <SelectItem value="3.5">3.5+</SelectItem>
+                <SelectItem value="4">4</SelectItem>
+                <SelectItem value="5">5+</SelectItem>
               </SelectContent>
             </Select>
           </div>
