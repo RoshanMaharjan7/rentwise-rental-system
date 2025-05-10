@@ -1,4 +1,5 @@
 const agreementModel = require("../models/agreement.model.js");
+const paymentModel = require("../models/payment.model.js");
 const { StatusCodes } = require("http-status-codes");
 
 const createAgreement = async (req, res) => {
@@ -138,13 +139,22 @@ const updateAgreementStatus = async (req, res) => {
       id,
       { status },
       { new: true }
-    );
+    ).populate("bookingId");
 
     if (!agreement) {
       return res
         .status(StatusCodes.NOT_FOUND)
         .json({ error: "Agreement not found" });
     }
+
+    await paymentModel.create({
+      tenantId: agreement.bookingId.tenant,
+      landlordId: agreement.bookingId.landlord,
+      bookingId: agreement.bookingId._id,
+      propertyId: agreement.propertyId,
+      price: agreement.monthlyRent,
+      securityDeposit: agreement.securityDeposit,
+    });
 
     res.status(StatusCodes.OK).json({
       success: true,
