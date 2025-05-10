@@ -60,7 +60,7 @@ const MyBookingList = () => {
       <div className="flex flex-col items-center justify-center py-20 text-center text-gray-600 bg-gray-50 rounded-xl border border-dashed border-gray-300">
         <CalendarX className="w-12 h-12 mb-4 text-gray-400" />
         <p className="text-lg font-semibold mb-2">No bookings yet</p>
-        <p className="text-sm mb-4">You haven't scheduled any visits.</p>
+        <p className="text-sm mb-4">You haven&apos;t scheduled any visits.</p>
         <Link
           href="/properties"
           className="px-4 py-2 bg-theme text-white rounded  transition"
