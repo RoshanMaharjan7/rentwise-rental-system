@@ -47,6 +47,15 @@ const UserSidebar = () => {
       >
         Appointments
       </Link>
+      <Link
+        href="/payments"
+        className={cn(
+          "text-sm font-semibold text-theme text-center py-2 rounded-full",
+          isActive("/payments")
+        )}
+      >
+        Payments
+      </Link>
     </nav>
   );
 };
