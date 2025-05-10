@@ -9,6 +9,7 @@ const contactRouter = require("./contact.route.js");
 const reviewRouter = require("./review.route.js");
 const userRouter = require("./user.route.js")
 const agreementRouter = require("./agreement.route.js");
+const paymentRouter = require("./payment.route.js");
 
 // ROUTES USES
 router.use("/auth", authRouter);
@@ -19,5 +20,6 @@ router.use("/contacts", contactRouter);
 router.use("/reviews", reviewRouter);
 router.use("/users", userRouter);
 router.use("/agreements", agreementRouter);
+router.use("/payments", paymentRouter);
 
 module.exports = router;
