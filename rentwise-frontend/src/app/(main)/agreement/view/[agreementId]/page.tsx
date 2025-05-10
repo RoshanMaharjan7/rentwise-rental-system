@@ -3,7 +3,7 @@
 import { useGetAgreementById } from '@/services/api/agreementApi';
 import { useParams } from 'next/navigation';
 import { format } from 'date-fns';
-import { Printer } from 'lucide-react';
+import { LoaderCircle, Printer } from 'lucide-react';
 import {
   Card,
   CardContent,
@@ -23,7 +23,9 @@ const ViewAgreementPage = () => {
     const contentRef = useRef<HTMLDivElement>(null);
 
     if (isLoading) {
-        return <div>Loading...</div>;
+        return <div className="flex items-center justify-center w-full h-[80vh]">
+    <LoaderCircle className="h-20 w-20 animate-spin text-muted-foreground" />
+  </div>;
     }
 
     const agreement = agreementData?.agreement;

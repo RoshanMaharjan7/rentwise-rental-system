@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { format } from "date-fns";
-import { CalendarIcon, CheckCircle2, Download, Printer } from "lucide-react";
+import { CalendarIcon, CheckCircle2, Download, LoaderCircle, Printer } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -111,8 +111,17 @@ export default function AgreementPage() {
     });
   }, [bookingData]);
 
+  if (isLoading) {
+    return (
+    <div className="flex items-center justify-center w-full h-[80vh]">
+    <LoaderCircle className="h-20 w-20 animate-spin text-muted-foreground" />
+  </div>
+    );
+  }
+
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
+    if(isPending) return;
     setIsSubmitted(true);
     createAgreement(
       {
