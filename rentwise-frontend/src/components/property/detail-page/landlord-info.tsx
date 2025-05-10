@@ -30,16 +30,7 @@ const LandlordInfo = ({ landlord, propertyTitle }: { landlord: any, propertyTitl
             <p className="font-medium">{landlord.username}</p>
           </div>
         </div>
-        <div className="space-y-2 text-sm">
-          <div className="flex items-center gap-2">
-            <Clock className="h-4 w-4 text-muted-foreground" />
-            <p>Response time: {landlord.responseTime}</p>
-          </div>
-          <div className="flex items-center gap-2">
-            <Check className="h-4 w-4 text-muted-foreground" />
-            <p>Response rate: {landlord.responseRate}</p>
-          </div>
-        </div>
+        
         <Separator />
 
         

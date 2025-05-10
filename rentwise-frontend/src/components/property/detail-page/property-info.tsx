@@ -14,16 +14,7 @@ const PropertyInfo = ({ property }: { property: any }) => {
           {property.type.charAt(0).toUpperCase() + property.type.slice(1)}
         </Badge>
 
-        <div className="flex items-center gap-2">
-            {/* <Button variant="outline" size="icon" onClick={toggleFavorite}>
-                <Heart className={`h-4 w-4 ${isFavorite ? "fill-accent text-accent" : ""}`} />
-                <span className="sr-only">{isFavorite ? "Remove from favorites" : "Add to favorites"}</span>
-            </Button> */}
-          <Button variant="outline" size="icon">
-            <Share className="h-4 w-4" />
-            <span className="sr-only">Share property</span>
-          </Button>
-        </div>
+        
       </div>
       <h1 className="text-3xl font-bold">{property.title}</h1>
       <div className="flex items-center text-muted-foreground">

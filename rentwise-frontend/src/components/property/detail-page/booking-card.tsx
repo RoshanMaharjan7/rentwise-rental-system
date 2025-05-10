@@ -38,6 +38,7 @@ import { useCreateBooking, useGetMyBookings } from "@/services/api/bookingApi";
 import { toast } from "react-hot-toast";
 import { useQueryClient } from "@tanstack/react-query";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { useUser } from "@/providers/UserProvider";
 interface BookingFormData {
   visitDate: string;
   prefferedTime: string;
@@ -55,6 +56,8 @@ export function BookingCard({ property }: { property: any }) {
   const [isBookingDialogOpen, setIsBookingDialogOpen] = useState(false);
 
   const queryClient = useQueryClient();
+
+  const { userData} =useUser();
 
   const { data: myBookings, isLoading: isLoadingMyBookings } =
     useGetMyBookings();
@@ -85,6 +88,11 @@ export function BookingCard({ property }: { property: any }) {
 
   // Submit booking request
   const onSubmit = (data: BookingFormData) => {
+    if(!userData){
+      toast.error("Login to book a visit")
+      return;
+    }
+    
     const postData = {
       ...data,
       property: property?._id,

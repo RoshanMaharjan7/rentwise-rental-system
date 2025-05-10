@@ -601,7 +601,7 @@ const PropertyForm = ({
                 </div>
               )}
               {searchResults.length > 0 && (
-                <div className="absolute z-[1000] mt-1 w-full rounded-md bg-white shadow-lg">
+                <div className="absolute z-[1001] mt-1 w-full rounded-md bg-white shadow-lg">
                   <ul className="max-h-60 overflow-auto py-1 text-base">
                     {searchResults.map((place, index) => (
                       <li
