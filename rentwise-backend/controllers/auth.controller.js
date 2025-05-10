@@ -383,7 +383,7 @@ const login = async (req, res) => {
         .json({ error: "Invalid credentials" });
     }
 
-    await sendOTPEmail(userFound.email, userFound.username, OTP);
+    // await sendOTPEmail(userFound.email, userFound.username, OTP);
 
     return res.status(StatusCodes.OK).json({ success: true, data: userFound });
   } catch (error) {

@@ -3,7 +3,7 @@
 import React from "react";
 import { Booking } from "./my-booking-list";
 import { getWeekdayShortName } from "@/lib/getMonthName";
-import { CircleX, Clock4, Ellipsis } from "lucide-react";
+import { CircleX, Clock4, Ellipsis, NotebookText } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,6 +15,7 @@ import {
 import { useUpdateBookingStatus } from "@/services/api/bookingApi";
 import toast from "react-hot-toast";
 import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
 const bookingTimes = {
   morning: "9AM - 12PM",
@@ -37,9 +38,12 @@ const statusStyles: Record<BookingStatus, string> = {
   cancelled: "bg-gray-200 text-gray-700",
 };
 
-const BookingCard = ({ booking }: { booking: Booking }) => {
+const BookingCard = ({ booking, agreements }: { booking: Booking, agreements: [{_id:string, bookingId:string}] }) => {
   const queryClient = useQueryClient();
+  const router = useRouter();
   const { mutate: updateBookingStatus } = useUpdateBookingStatus();
+
+  const agreementData = agreements?.find((agreement) => agreement.bookingId === booking._id);
 
   const handleCancelBooking = () => {
     updateBookingStatus(
@@ -95,11 +99,19 @@ const BookingCard = ({ booking }: { booking: Booking }) => {
               <Clock4 color="black" />
               Reschedule
             </DropdownMenuItem>
+           
             <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleCancelBooking} className="hover:cursor-pointer">
               <CircleX color="black" />
               Cancel
             </DropdownMenuItem>
+            <DropdownMenuSeparator />
+             {
+              agreementData &&
+              <DropdownMenuItem className="hover:cursor-pointer" onClick={() => router.push(`/agreement/view/${agreementData?._id}`)}>
+              <NotebookText color="black" />
+              Go to Agreement
+            </DropdownMenuItem>}
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

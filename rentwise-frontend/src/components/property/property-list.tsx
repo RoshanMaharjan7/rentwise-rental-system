@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpDown, ChevronDown, Grid3X3, Home, List } from "lucide-react";
+import { ArrowUpDown, ChevronDown, Grid3X3, Home, List, LoaderCircle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -18,10 +18,12 @@ const PropertyList = ({
   properties,
   sortOption,
   setSortOption,
+  isLoading,
 }: {
   properties: any;
   sortOption: string;
   setSortOption: (sortOption: string) => void;
+  isLoading: boolean
 }) => {
   // State for view mode
   const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
@@ -31,6 +33,14 @@ const PropertyList = ({
     // Implement your reset filters logic here
     console.log("Resetting filters");
   };
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center w-full h-[400px]">
+        <LoaderCircle className="h-20 w-20 animate-spin text-muted-foreground" />
+      </div>
+    );
+  }
 
   return (
     <div className="flex-1 space-y-6">
@@ -42,28 +52,7 @@ const PropertyList = ({
           </p>
         </div>
         <div className="flex items-center gap-4">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" className="gap-1">
-                <ArrowUpDown className="h-4 w-4" />
-                Sort by
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem onClick={() => setSortOption("featured")}>
-                Featured
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortOption("price-low")}>
-                Price: Low to High
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortOption("price-high")}>
-                Price: High to Low
-              </DropdownMenuItem>
-              <DropdownMenuItem onClick={() => setSortOption("newest")}>
-                Newest
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+
           <div className="flex items-center border rounded-md">
             <Button
               variant={viewMode === "grid" ? "default" : "ghost"}
@@ -121,34 +110,7 @@ const PropertyList = ({
         </div>
       )}
 
-      {/* Pagination */}
-      <div className="flex items-center justify-center space-x-2">
-        <Button variant="outline" size="icon" disabled>
-          <ChevronDown className="h-4 w-4 rotate-90" />
-        </Button>
-        <Button
-          variant="outline"
-          size="sm"
-          className="h-8 w-8 bg-primary text-primary-foreground"
-        >
-          1
-        </Button>
-        <Button variant="ghost" size="sm" className="h-8 w-8">
-          2
-        </Button>
-        <Button variant="ghost" size="sm" className="h-8 w-8">
-          3
-        </Button>
-        <Button variant="ghost" size="sm" className="h-8 w-8">
-          4
-        </Button>
-        <Button variant="ghost" size="sm" className="h-8 w-8">
-          5
-        </Button>
-        <Button variant="outline" size="icon">
-          <ChevronDown className="h-4 w-4 -rotate-90" />
-        </Button>
-      </div>
+
     </div>
   );
 }

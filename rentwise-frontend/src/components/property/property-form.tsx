@@ -790,7 +790,7 @@ const PropertyForm = ({
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="rent">
-              Monthly Rent (Rs.)
+              Monthly Rent (NRP.)
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger>
@@ -818,7 +818,7 @@ const PropertyForm = ({
 
           <div className="space-y-2">
             <Label htmlFor="deposit">
-              Security Deposit (Rs.){" "}
+              Security Deposit (NRP.){" "}
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger>

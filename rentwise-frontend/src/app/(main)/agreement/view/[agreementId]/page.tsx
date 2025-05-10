@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { useRef } from 'react';
 import html2pdf from 'html2pdf.js';
+import { cn } from '@/lib/utils';
 
 const ViewAgreementPage = () => {
     const { agreementId } = useParams<{ agreementId: string }>();
@@ -71,7 +72,15 @@ const ViewAgreementPage = () => {
 
     return (
         <div className="max-w-4xl mx-auto py-12 font-poppins px-4">
-            <Card>
+            <Card className='relative'>
+                <span className={cn('absolute top-4 right-4 capitalize',
+                    agreement?.status === 'verified' ? 'bg-green-500 text-white' :
+                    agreement?.status === 'pending' ? 'bg-yellow-500 text-white' :
+                    agreement?.status === 'rejected' ? 'bg-red-500 text-white' : 'bg-gray-500 text-white',
+                    'px-3 py-1 rounded-full font-medium'
+                )}>
+                    {agreement?.status}
+                </span>
                 <CardHeader className="text-center">
                     <CardTitle className="text-3xl">Land Rental Agreement</CardTitle>
                     <CardDescription>
@@ -119,8 +128,8 @@ const ViewAgreementPage = () => {
                                 <p><span className="font-medium">End Date:</span> {format(new Date(agreement?.leaseEndDate), "PPP")}</p>
                             </div>
                             <div>
-                                <p><span className="font-medium">Monthly Rent:</span> ${agreement?.monthlyRent}</p>
-                                <p><span className="font-medium">Security Deposit:</span> ${agreement?.securityDeposit}</p>
+                                <p><span className="font-medium">Monthly Rent:</span> NRP. {agreement?.monthlyRent}</p>
+                                <p><span className="font-medium">Security Deposit:</span> NRP. {agreement?.securityDeposit}</p>
                             </div>
                         </div>
                     </div>

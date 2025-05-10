@@ -123,8 +123,46 @@ const getAllAgreements = async (req, res) => {
   }
 };
 
+const updateAgreementStatus = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const { status } = req.body;
+
+    if (!status) {
+      return res
+        .status(StatusCodes.BAD_REQUEST)
+        .json({ error: "Please provide a status" });
+    }
+
+    const agreement = await agreementModel.findByIdAndUpdate(
+      id,
+      { status },
+      { new: true }
+    );
+
+    if (!agreement) {
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Agreement not found" });
+    }
+
+    res.status(StatusCodes.OK).json({
+      success: true,
+      message: "Agreement status updated successfully",
+      agreement,
+    });
+  } catch (error) {
+    res.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+      success: false,
+      message: "Error updating agreement status",
+      error,
+    });
+  }
+}
+
 module.exports = {
   createAgreement,
   getAgreementById,
   getAllAgreements,
+  updateAgreementStatus,
 };

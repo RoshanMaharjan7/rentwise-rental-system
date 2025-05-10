@@ -3,7 +3,15 @@
 import React from "react";
 import { Booking } from "./my-booking-list";
 import { getWeekdayShortName } from "@/lib/getMonthName";
-import { CheckCheck, CircleCheckBig, CircleX, Clock4, Ellipsis, X } from "lucide-react";
+import {
+  CheckCheck,
+  CircleCheckBig,
+  CircleX,
+  Clock4,
+  Ellipsis,
+  NotebookText,
+  X,
+} from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,6 +23,7 @@ import {
 import { useUpdateBookingStatus } from "@/services/api/bookingApi";
 import toast from "react-hot-toast";
 import { useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
 const bookingTimes = {
   morning: "9AM - 12PM",
@@ -37,11 +46,21 @@ const statusStyles: Record<BookingStatus, string> = {
   cancelled: "bg-gray-200 text-gray-700",
 };
 
-const AppointmentCard = ({ booking }: { booking: Booking }) => {
+const AppointmentCard = ({
+  booking,
+  agreements,
+}: {
+  booking: Booking;
+  agreements: [{ _id: string; bookingId: string }];
+}) => {
+  const router = useRouter();
   const queryClient = useQueryClient();
   const { mutate: updateBookingStatus } = useUpdateBookingStatus();
+  const agreementData = agreements?.find(
+    (agreement) => agreement.bookingId === booking._id
+  );
 
-  const handleStatusChange = (status:string) => {
+  const handleStatusChange = (status: string) => {
     updateBookingStatus(
       { _id: booking._id, status: status },
       {
@@ -53,7 +72,7 @@ const AppointmentCard = ({ booking }: { booking: Booking }) => {
         },
         onError: () => {
           toast.error("Failed to update booking status");
-        }
+        },
       }
     );
   };
@@ -61,10 +80,12 @@ const AppointmentCard = ({ booking }: { booking: Booking }) => {
     <div className="border-2 border-[#E4E4E7] rounded-md flex gap-4 items-center px-2 md:px-5 py-4">
       <div>
         <span className="text-[#C67834] border-r-2 pr-4 border-[#E4E4E7] text-xl font-medium flex flex-col items-center">
-          <p className="text-sm md:text-base">{getWeekdayShortName(booking.visitDate)}</p>
+          <p className="text-sm md:text-base">
+            {getWeekdayShortName(booking.visitDate)}
+          </p>
           <p className="font-bold text-xl md:text-3xl">
             {new Date(booking.visitDate).getDate()}
-        </p>
+          </p>
         </span>
       </div>
 
@@ -75,7 +96,9 @@ const AppointmentCard = ({ booking }: { booking: Booking }) => {
         </span>
       </div>
 
-      <p className="text-black/75 font-medium hidden md:block">{booking?.information}</p>
+      <p className="text-black/75 font-medium hidden md:block">
+        {booking?.information}
+      </p>
 
       <div className="ml-auto flex items-center gap-2 md:gap-4">
         <span
@@ -96,22 +119,40 @@ const AppointmentCard = ({ booking }: { booking: Booking }) => {
               Reschedule
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => handleStatusChange("approved")} className="hover:cursor-pointer">
+            <DropdownMenuItem
+              onClick={() => handleStatusChange("approved")}
+              className="hover:cursor-pointer"
+            >
               <CheckCheck color="black" />
               Approve
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => handleStatusChange("rejected")} className="hover:cursor-pointer">
+            <DropdownMenuItem
+              onClick={() => handleStatusChange("rejected")}
+              className="hover:cursor-pointer"
+            >
               <X color="black" />
               Reject
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => handleStatusChange("completed")} className="hover:cursor-pointer">
-              <CircleCheckBig color="black" />
-              Completed
+            <DropdownMenuItem
+              onClick={() => {
+                if (agreementData) {
+                  router.push(`/agreement/view/${agreementData?._id}`);
+                } else {
+                  router.push(`/agreement/create/${booking._id}`);
+                }
+              }}
+              className="hover:cursor-pointer"
+            >
+              <NotebookText color="black" />
+              Go to Agreement
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => handleStatusChange("cancel")} className="hover:cursor-pointer">
+            <DropdownMenuItem
+              onClick={() => handleStatusChange("cancel")}
+              className="hover:cursor-pointer"
+            >
               <CircleX color="black" />
               Cancel
             </DropdownMenuItem>

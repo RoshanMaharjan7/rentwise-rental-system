@@ -41,7 +41,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
             >
               {property.type.charAt(0).toUpperCase() + property.type.slice(1)}
             </Badge>
-            <span className="text-lg font-bold text-primary">Rs. {property.price}/month</span>
+            <span className="text-lg font-bold text-primary">NRP. {property.price}/month</span>
           </div>
           <Link href={`/properties/${property._id}`}>
             <CardTitle className="mt-2 text-lg hover:underline">{property.title}</CardTitle>
@@ -93,7 +93,7 @@ export function PropertyCard({ property, viewMode = "grid" }: { property: any, v
               <Badge variant={property.featured ? "default" : "outline"}>
                 {property.type.charAt(0).toUpperCase() + property.type.slice(1)}
               </Badge>
-              <span className="text-lg font-bold text-primary">Rs. {property.price}/month</span>
+              <span className="text-lg font-bold text-primary">NRP. {property.price}/month</span>
             </div>
             <Link href={`/properties/${property._id}`}>
               <CardTitle className="mt-2 text-lg hover:underline">{property.title}</CardTitle>

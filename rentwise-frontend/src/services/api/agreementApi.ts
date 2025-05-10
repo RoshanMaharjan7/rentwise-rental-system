@@ -19,3 +19,24 @@ export const useGetAgreementById = (agreementID: string) => {
     },
   });
 };
+
+export const useGetAllAgreements = () => {
+  return useQuery({
+    queryKey: ["agreements"],
+    queryFn: async () => {
+      const response = await API.get("/agreements");
+      return response.data;
+    },
+  });
+}
+
+export const useUpdateAgreementStatus = () => {
+  return useMutation({
+    mutationFn: async (agreementData: any) => {
+      const response = await API.patch(`/agreements/${agreementData.id}`, {
+        status: agreementData.status,
+      });
+      return response.data;
+    },
+  });
+}

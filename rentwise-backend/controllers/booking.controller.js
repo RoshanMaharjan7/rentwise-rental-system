@@ -72,8 +72,8 @@ const getMyBookings = async (req, res) => {
 
     if (bookings.length === 0) {
       return res
-        .status(StatusCodes.NOT_FOUND)
-        .json({ error: "No bookings found" });
+        .status(StatusCodes.OK)
+        .json({ success: true, message: "No bookings found", bookings: [] });
     }
 
     res.status(StatusCodes.OK).json({
@@ -105,8 +105,8 @@ const getMyAppointments = async (req, res) => {
 
     if (appointments.length === 0) {
       return res
-        .status(StatusCodes.NOT_FOUND)
-        .json({ error: "No appointments found" });
+        .status(StatusCodes.OK)
+        .json({success:true, message: "No appointments found", appointments: [] });
     }
 
     res.status(StatusCodes.OK).json({
@@ -152,11 +152,9 @@ const updateBookingStatus = async (req, res) => {
     }
 
     if (booking.landlord.toString() !== user.id) {
-      return res
-        .status(StatusCodes.FORBIDDEN)
-        .json({
-          error: "Access denied. You are not the landlord of this booking",
-        });
+      return res.status(StatusCodes.FORBIDDEN).json({
+        error: "Access denied. You are not the landlord of this booking",
+      });
     }
 
     booking.status = status;
@@ -204,11 +202,9 @@ const deleteBooking = async (req, res) => {
     }
 
     if (booking.landlord.toString() !== user.id) {
-      return res
-        .status(StatusCodes.FORBIDDEN)
-        .json({
-          error: "Access denied. You are not the landlord of this booking",
-        });
+      return res.status(StatusCodes.FORBIDDEN).json({
+        error: "Access denied. You are not the landlord of this booking",
+      });
     }
 
     await booking.deleteOne();
@@ -256,11 +252,9 @@ const getBookingById = async (req, res) => {
     }
 
     if (booking.landlord._id.toString() !== user.id) {
-      return res
-        .status(StatusCodes.FORBIDDEN)
-        .json({
-          error: "Access denied. You are not the landlord of this booking",
-        });
+      return res.status(StatusCodes.FORBIDDEN).json({
+        error: "Access denied. You are not the landlord of this booking",
+      });
     }
 
     res.status(StatusCodes.OK).json({

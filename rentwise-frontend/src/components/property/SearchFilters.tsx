@@ -141,7 +141,7 @@ const SearchFilters = ({
             <div className="flex items-center justify-between">
               <Label>Price Range</Label>
               <span className="text-sm text-primary font-medium">
-                Rs. {filters.minPrice} - Rs. {filters.maxPrice}
+                NRP. {filters.minPrice} - NRP. {filters.maxPrice}
               </span>
             </div>
             {/* <Slider

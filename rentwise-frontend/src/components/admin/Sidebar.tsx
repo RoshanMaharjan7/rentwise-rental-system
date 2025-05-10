@@ -3,7 +3,7 @@
 import Link from "next/link";
 import React from "react";
 import Image from "next/image";
-import { Building2, CircleHelp, Users } from "lucide-react";
+import { Building2, CircleHelp, NotebookText, Users } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 
@@ -42,6 +42,16 @@ const Sidebar = () => {
           <Building2 size={20} />
           Properties
         </Link> 
+        <Link
+          href="/admin/agreements"
+          className={cn(
+            " flex items-center text-black px-4 py-2 gap-4 font-medium rounded-md",
+            pathname == "/admin/agreements" && "bg-theme text-white"
+          )}
+        >
+          <NotebookText size={20} />
+          Agreements
+        </Link>
         <Link
           href="/admin/queries"
           className={cn(

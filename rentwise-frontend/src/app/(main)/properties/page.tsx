@@ -8,40 +8,42 @@ import SearchSection from "@/components/property/SearchSection";
 import { useGetProperties } from "@/services/api/propertyApi";
 
 const mockProperties = [
-    {
-      id: 1,
-      title: "Modern Apartment in Downtown",
-      description: "A beautiful apartment with modern amenities in the heart of downtown.",
-      address: "123 Main St, New York, NY 10001",
-      price: 1800,
-      type: "apartment",
-      bedrooms: 2,
-      bathrooms: 1,
-      area: 850,
-      images: ["/placeholder.svg?height=300&width=500&text=Property+1"],
-      amenities: ["wifi", "ac", "laundry", "parking"],
-      featured: true,
-      available: true,
-      dateAdded: "2023-11-15",
-    },
-    {
-      id: 2,
-      title: "Spacious Loft with City Views",
-      description: "Enjoy stunning city views from this spacious loft with high ceilings.",
-      address: "456 Park Ave, New York, NY 10022",
-      price: 2200,
-      type: "loft",
-      bedrooms: 1,
-      bathrooms: 1,
-      area: 950,
-      images: ["/placeholder.svg?height=300&width=500&text=Property+2"],
-      amenities: ["wifi", "ac", "gym", "security"],
-      featured: false,
-      available: true,
-      dateAdded: "2023-11-10",
-    },
-    // ... add the rest of the properties
-  ]
+  {
+    id: 1,
+    title: "Modern Apartment in Downtown",
+    description:
+      "A beautiful apartment with modern amenities in the heart of downtown.",
+    address: "123 Main St, New York, NY 10001",
+    price: 1800,
+    type: "apartment",
+    bedrooms: 2,
+    bathrooms: 1,
+    area: 850,
+    images: ["/placeholder.svg?height=300&width=500&text=Property+1"],
+    amenities: ["wifi", "ac", "laundry", "parking"],
+    featured: true,
+    available: true,
+    dateAdded: "2023-11-15",
+  },
+  {
+    id: 2,
+    title: "Spacious Loft with City Views",
+    description:
+      "Enjoy stunning city views from this spacious loft with high ceilings.",
+    address: "456 Park Ave, New York, NY 10022",
+    price: 2200,
+    type: "loft",
+    bedrooms: 1,
+    bathrooms: 1,
+    area: 950,
+    images: ["/placeholder.svg?height=300&width=500&text=Property+2"],
+    amenities: ["wifi", "ac", "gym", "security"],
+    featured: false,
+    available: true,
+    dateAdded: "2023-11-10",
+  },
+  // ... add the rest of the properties
+];
 
 const PropertyPage = () => {
   const searchParams = useSearchParams();
@@ -54,7 +56,7 @@ const PropertyPage = () => {
     maxPrice: searchParams.get("maxPrice") || "",
     bedrooms: searchParams.get("bedrooms") || "",
     bathrooms: searchParams.get("bathrooms") || "",
-    selectedAmenities:  [],
+    selectedAmenities: [],
   });
 
   const [sortOption, setSortOption] = useState<string>("grid");
@@ -72,7 +74,6 @@ const PropertyPage = () => {
     });
   }, [searchParams]);
 
-
   const { data: properties, isLoading, error } = useGetProperties({ filters });
 
   useEffect(() => {
@@ -84,7 +85,12 @@ const PropertyPage = () => {
       <SearchSection filters={filters} setFilters={setFilters} />
       <section className="flex flex-col lg:flex-row gap-6 py-10">
         <SearchFilters filters={filters} setFilters={setFilters} />
-        <PropertyList properties={properties?.data?.properties || []} sortOption={sortOption} setSortOption={setSortOption} />
+        <PropertyList
+          properties={properties?.data?.properties || []}
+          sortOption={sortOption}
+          setSortOption={setSortOption}
+          isLoading={isLoading}
+        />
       </section>
     </main>
   );
