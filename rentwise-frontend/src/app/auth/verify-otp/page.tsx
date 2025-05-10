@@ -19,7 +19,7 @@ export default function VerifyOtpPage() {
         </div>
         <h1 className="text-2xl font-bold text-theme">Verification Successful!</h1>
         <p className="text-sm text-muted-foreground">
-          Redirecting you to your Login...
+          Redirecting you to Home Page...
         </p>
       </div>
       ) : (

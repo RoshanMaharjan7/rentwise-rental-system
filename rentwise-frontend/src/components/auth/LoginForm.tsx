@@ -29,10 +29,10 @@ const LoginForm = () => {
 
   const onSubmit = (data: LoginFormData) => {
     login(data, {
-      onSuccess: (data) => {
-        Cookies.set("token", data.token);
-        toast.success("Login successful");
-        router.push("/");
+      onSuccess: (resData) => {
+        // Cookies.set("token", data.token);
+        // toast.success("Login successful");
+        router.push(`/auth/verify-otp?email=${data.email}`);
       },
       onError: (error) => {
         toast.error("Invalid credentials");

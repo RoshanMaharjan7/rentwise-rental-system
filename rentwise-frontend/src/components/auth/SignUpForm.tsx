@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { useSignup } from "@/services/api/authApi";
 import toast from "react-hot-toast";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Check, X } from "lucide-react";
 
 interface SignUpFormData {
   username: string;
@@ -31,6 +31,15 @@ const SignUpForm = () => {
   } = useForm<SignUpFormData>();
 
   const password = watch("password");
+
+  const passwordRequirements = {
+    minLength: password?.length >= 8,
+    hasUpperCase: /[A-Z]/.test(password || ""),
+    hasNumber: /[0-9]/.test(password || ""),
+    hasSpecialChar: /[!@#$%^&*(),.?":{}|<>]/.test(password || ""),
+  };
+
+  const isPasswordValid = Object.values(passwordRequirements).every(Boolean);
 
   const onSubmit = async (data: SignUpFormData) => {
     setError("");
@@ -142,6 +151,10 @@ const SignUpForm = () => {
                 value: 8,
                 message: "Password must be at least 8 characters",
               },
+              pattern: {
+                value: /^(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*(),.?":{}|<>]).{8,}$/,
+                message: "Password must contain at least one uppercase letter, one number, and one special character",
+              },
             })}
             className="mt-1 block w-full rounded-sm border border-gray-300 px-3 py-5 shadow-sm "
             placeholder="Create a password"
@@ -158,6 +171,51 @@ const SignUpForm = () => {
         {errors.password && (
           <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
         )}
+        <div className="mt-2 space-y-1">
+          <p className="text-sm font-medium text-gray-700">Password Requirements:</p>
+          <div className="space-y-1">
+            <div className="flex items-center text-sm">
+              {passwordRequirements.minLength ? (
+                <Check className="h-4 w-4 text-green-500 mr-2" />
+              ) : (
+                <X className="h-4 w-4 text-red-500 mr-2" />
+              )}
+              <span className={passwordRequirements.minLength ? "text-green-600" : "text-gray-600"}>
+                At least 8 characters
+              </span>
+            </div>
+            <div className="flex items-center text-sm">
+              {passwordRequirements.hasUpperCase ? (
+                <Check className="h-4 w-4 text-green-500 mr-2" />
+              ) : (
+                <X className="h-4 w-4 text-red-500 mr-2" />
+              )}
+              <span className={passwordRequirements.hasUpperCase ? "text-green-600" : "text-gray-600"}>
+                One uppercase letter
+              </span>
+            </div>
+            <div className="flex items-center text-sm">
+              {passwordRequirements.hasNumber ? (
+                <Check className="h-4 w-4 text-green-500 mr-2" />
+              ) : (
+                <X className="h-4 w-4 text-red-500 mr-2" />
+              )}
+              <span className={passwordRequirements.hasNumber ? "text-green-600" : "text-gray-600"}>
+                One number
+              </span>
+            </div>
+            <div className="flex items-center text-sm">
+              {passwordRequirements.hasSpecialChar ? (
+                <Check className="h-4 w-4 text-green-500 mr-2" />
+              ) : (
+                <X className="h-4 w-4 text-red-500 mr-2" />
+              )}
+              <span className={passwordRequirements.hasSpecialChar ? "text-green-600" : "text-gray-600"}>
+                One special character
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div>

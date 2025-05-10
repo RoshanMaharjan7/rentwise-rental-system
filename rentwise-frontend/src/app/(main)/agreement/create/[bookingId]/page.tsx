@@ -37,8 +37,10 @@ import {
 import { cn } from "@/lib/utils";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SignaturePad } from "@/components/agreement/signature-pad";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useGetAppointmentByID } from "@/services/api/bookingApi";
+import { useCreateAgreemetn } from "@/services/api/agreementApi";
+import toast from "react-hot-toast";
 
 const formSchema = z.object({
   landlordName: z.string().min(2, { message: "Landlord name is required" }),
@@ -72,8 +74,12 @@ const formSchema = z.object({
 
 export default function AgreementPage() {
   const params = useParams();
+  const router = useRouter();
 
-  const { data: bookingData, isLoading } = useGetAppointmentByID(params?.bookingId as string)  
+  const { data: bookingData, isLoading } = useGetAppointmentByID(
+    params?.bookingId as string
+  );
+  const { mutate: createAgreement, isPending } = useCreateAgreemetn();
   const [isSubmitted, setIsSubmitted] = useState(false);
 
   const form = useForm<z.infer<typeof formSchema>>({
@@ -95,91 +101,112 @@ export default function AgreementPage() {
 
   useEffect(() => {
     form.reset({
-        landlordName: bookingData?.booking?.landlord.username,
-        tenantName: bookingData?.booking?.tenant.username,
-        propertyAddress: bookingData?.booking?.property?.location?.title,
-        propertyDescription: bookingData?.booking?.property?.description,
-        monthlyRent: bookingData?.booking?.property?.price?.toString(),
-        securityDeposit: bookingData?.booking?.property?.securityDeposit?.toString(),
-    })
-  }, [bookingData])
+      landlordName: bookingData?.booking?.landlord.username,
+      tenantName: bookingData?.booking?.tenant.username,
+      propertyAddress: bookingData?.booking?.property?.location?.title,
+      propertyDescription: bookingData?.booking?.property?.description,
+      monthlyRent: bookingData?.booking?.property?.price?.toString(),
+      securityDeposit:
+        bookingData?.booking?.property?.securityDeposit?.toString(),
+    });
+  }, [bookingData]);
 
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
     setIsSubmitted(true);
-  }
+    createAgreement(
+      {
+        ...values,
+        leaseStartDate: format(values.leaseStartDate, "yyyy-MM-dd"),
+        leaseEndDate: format(values.leaseEndDate, "yyyy-MM-dd"),
+        propertyId: bookingData?.booking?.property?._id,
+        bookingId: bookingData?.booking?._id,
+      },
+      {
+        onSuccess: (data) => {
+          toast.success("Agreement created successfully!");
 
-  if (isSubmitted) {
-    return (
-      <div className="max-w-4xl mx-auto font-poppins py-12 px-4">
-        <Card>
-          <CardHeader>
-            <div className="flex items-center justify-center mb-6">
-              <CheckCircle2 className="h-16 w-16 text-green-500" />
-            </div>
-            <CardTitle className="text-center text-2xl">
-              Agreement Successfully Submitted
-            </CardTitle>
-            <CardDescription className="text-center text-lg">
-              Your land rental agreement has been successfully submitted.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4 text-center">
-            <p>
-              A copy of this agreement has been sent to both parties via email.
-            </p>
-            <p>
-              Reference Number:{" "}
-              {Math.random().toString(36).substring(2, 10).toUpperCase()}
-            </p>
-            <div className="flex justify-center gap-4 mt-6">
-              <Button variant="outline" className="gap-2">
-                <Download className="h-4 w-4" />
-                Download PDF
-              </Button>
-              <Button variant="outline" className="gap-2">
-                <Printer className="h-4 w-4" />
-                Print Agreement
-              </Button>
-            </div>
-          </CardContent>
-          <div className="grid grid-cols-2 gap-4 mt-6 px-6">
-            <div className="flex flex-col items-center">
-              <p className="text-sm font-medium mb-2">Landlord Signature</p>
-              {form.getValues().landlordSignature && (
-                <div className="border rounded p-2 bg-white">
-                  <img
-                    src={
-                      form.getValues().landlordSignature || "/placeholder.svg"
-                    }
-                    alt="Landlord Signature"
-                    className="max-h-[100px]"
-                  />
-                </div>
-              )}
-            </div>
-            <div className="flex flex-col items-center">
-              <p className="text-sm font-medium mb-2">Tenant Signature</p>
-              {form.getValues().tenantSignature && (
-                <div className="border rounded p-2 bg-white">
-                  <img
-                    src={form.getValues().tenantSignature || "/placeholder.svg"}
-                    alt="Tenant Signature"
-                    className="max-h-[100px]"
-                  />
-                </div>
-              )}
-            </div>
-          </div>
-          <CardFooter className="flex justify-center">
-            <Button onClick={() => setIsSubmitted(false)}>
-              Create Another Agreement
-            </Button>
-          </CardFooter>
-        </Card>
-      </div>
+          router.push("/agreement/view/" + data?.agreement?._id);
+        },
+        onError: (error) => {
+          toast.error("Failed to create agreement. Please try again.");
+          console.error(error);
+        },
+      }
     );
   }
+
+  // if (isSubmitted) {
+  //   return (
+  //     <div className="max-w-4xl mx-auto font-poppins py-12 px-4">
+  //       <Card>
+  //         <CardHeader>
+  //           <div className="flex items-center justify-center mb-6">
+  //             <CheckCircle2 className="h-16 w-16 text-green-500" />
+  //           </div>
+  //           <CardTitle className="text-center text-2xl">
+  //             Agreement Successfully Submitted
+  //           </CardTitle>
+  //           <CardDescription className="text-center text-lg">
+  //             Your land rental agreement has been successfully submitted.
+  //           </CardDescription>
+  //         </CardHeader>
+  //         <CardContent className="space-y-4 text-center">
+  //           <p>
+  //             A copy of this agreement has been sent to both parties via email.
+  //           </p>
+  //           <p>
+  //             Reference Number:{" "}
+  //             {Math.random().toString(36).substring(2, 10).toUpperCase()}
+  //           </p>
+  //           <div className="flex justify-center gap-4 mt-6">
+  //             <Button variant="outline" className="gap-2">
+  //               <Download className="h-4 w-4" />
+  //               Download PDF
+  //             </Button>
+  //             <Button variant="outline" className="gap-2">
+  //               <Printer className="h-4 w-4" />
+  //               Print Agreement
+  //             </Button>
+  //           </div>
+  //         </CardContent>
+  //         <div className="grid grid-cols-2 gap-4 mt-6 px-6">
+  //           <div className="flex flex-col items-center">
+  //             <p className="text-sm font-medium mb-2">Landlord Signature</p>
+  //             {form.getValues().landlordSignature && (
+  //               <div className="border rounded p-2 bg-white">
+  //                 <img
+  //                   src={
+  //                     form.getValues().landlordSignature || "/placeholder.svg"
+  //                   }
+  //                   alt="Landlord Signature"
+  //                   className="max-h-[100px]"
+  //                 />
+  //               </div>
+  //             )}
+  //           </div>
+  //           <div className="flex flex-col items-center">
+  //             <p className="text-sm font-medium mb-2">Tenant Signature</p>
+  //             {form.getValues().tenantSignature && (
+  //               <div className="border rounded p-2 bg-white">
+  //                 <img
+  //                   src={form.getValues().tenantSignature || "/placeholder.svg"}
+  //                   alt="Tenant Signature"
+  //                   className="max-h-[100px]"
+  //                 />
+  //               </div>
+  //             )}
+  //           </div>
+  //         </div>
+  //         <CardFooter className="flex justify-center">
+  //           <Button onClick={() => setIsSubmitted(false)}>
+  //             Create Another Agreement
+  //           </Button>
+  //         </CardFooter>
+  //       </Card>
+  //     </div>
+  //   );
+  // }
 
   return (
     <div className="max-w-4xl mx-auto py-12 font-poppins px-4">
@@ -274,7 +301,7 @@ export default function AgreementPage() {
                       <FormLabel>Property Address</FormLabel>
                       <FormControl>
                         <Input
-                        readOnly
+                          readOnly
                           placeholder="Complete property address"
                           {...field}
                         />
@@ -291,7 +318,7 @@ export default function AgreementPage() {
                       <FormLabel>Property Description</FormLabel>
                       <FormControl>
                         <Textarea
-                        readOnly
+                          readOnly
                           placeholder="Detailed description of the land (size, boundaries, features, etc.)"
                           className="min-h-[100px]"
                           {...field}

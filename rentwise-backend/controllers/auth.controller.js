@@ -223,9 +223,11 @@ const verifyOTP = async (req, res) => {
       isVerified: true,
     });
 
+    const token = generateToken({ email: userFound.email, id: userFound._id });
+
     return res
       .status(StatusCodes.OK)
-      .json({ success: true, message: "User verified" });
+      .json({ success: true, message: "User verified", token });
   } catch (error) {
     res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
@@ -357,7 +359,9 @@ const login = async (req, res) => {
         .json({ error: "Please fill in all fields" });
     }
 
-    const userFound = await userModel.findOne({ email });
+    const OTP = generateOTP();
+
+    const userFound = await userModel.findOneAndUpdate({ email }, { OTP });
 
     if (!userFound) {
       return res
@@ -379,11 +383,9 @@ const login = async (req, res) => {
         .json({ error: "Invalid credentials" });
     }
 
-    const token = generateToken({ email: userFound.email, id: userFound._id });
+    // await sendOTPEmail(userFound.email, userFound.username, OTP);
 
-    return res
-      .status(StatusCodes.OK)
-      .json({ success: true, data: userFound, token });
+    return res.status(StatusCodes.OK).json({ success: true, data: userFound });
   } catch (error) {
     return res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
