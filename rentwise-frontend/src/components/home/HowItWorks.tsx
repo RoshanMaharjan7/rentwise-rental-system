@@ -26,7 +26,7 @@ export function HowItWorks() {
             <div className="space-y-2">
               <h3 className="text-xl font-bold text-theme">
                 Search Properties
-              </h3>
+              </h3>D
               <p className="text-muted-foreground">
                 Browse through our extensive listings with detailed filters to
                 find your perfect match.

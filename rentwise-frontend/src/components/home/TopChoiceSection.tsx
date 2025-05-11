@@ -1,3 +1,6 @@
+"use client";
+import Image from "next/image";
+
 import React from "react";
 
 const properties = [
@@ -105,10 +108,11 @@ const TopChoiceSection = () => {
                 {property.title}
               </h3>
               <p className="text-sm text-gray-600 flex items-center gap-2">
-                <img
+                <Image
                   src="https://icons.veryicon.com/png/o/miscellaneous/commonly-used-icon-1/location-113.png"
                   alt="Location"
-                  className="w-4 h-4"
+                  width={16}
+                  height={16}
                 />{" "}
                 {property.location}
               </p>
