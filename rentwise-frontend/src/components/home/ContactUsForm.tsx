@@ -18,6 +18,7 @@ const ContactUsForm = () => {
     register,
     handleSubmit,
     formState: { errors },
+    reset
   } = useForm<ContactUsFormData>();
 
   const { mutate: submitContact, isPending } = useSubmitContact();
@@ -26,6 +27,7 @@ const ContactUsForm = () => {
     submitContact(data, {
       onSuccess: () => {
         toast.success("Message sent successfully");
+        reset();
       },
       onError: () => {
         toast.error("Failed to send message");

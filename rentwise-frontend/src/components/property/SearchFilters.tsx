@@ -130,9 +130,9 @@ const SearchFilters = ({
                 <SelectItem value="house">House</SelectItem>
                 <SelectItem value="condo">Condominium</SelectItem>
                 <SelectItem value="townhouse">Townhouse</SelectItem>
-                <SelectItem value="loft">Loft</SelectItem>
-                <SelectItem value="studio">Studio</SelectItem>
-                <SelectItem value="commercial">Commercial</SelectItem>
+                <SelectItem value="commercial">Commercial Space</SelectItem>
+                <SelectItem value="office">Office Space</SelectItem>
+                <SelectItem value="room">Room</SelectItem>
               </SelectContent>
             </Select>
           </div>

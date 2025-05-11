@@ -76,7 +76,7 @@ const NavProfile = () => {
            {userData?.data?.email === "roshanmaharjan678@gmail.com" && <DropdownMenuItem>
               <Link
                 href="/admin/users"
-                className="font-medium hover:cursor-pointer"
+                className="font-medium hover:cursor-pointer w-full"
               >
                 Dashboard
               </Link>
@@ -84,14 +84,14 @@ const NavProfile = () => {
             <DropdownMenuItem>
               <Link
                 href="/profile"
-                className="font-medium hover:cursor-pointer"
+                className="font-medium hover:cursor-pointer w-full"
               >
                 Profile
               </Link>
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={handleLogout}
-              className="hover:cursor-pointer font-medium"
+              className="hover:cursor-pointer font-medium w-full"
             >
               Logout
             </DropdownMenuItem>

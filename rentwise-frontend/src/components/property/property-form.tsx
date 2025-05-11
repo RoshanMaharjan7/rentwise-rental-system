@@ -52,6 +52,7 @@ import {
   TooltipProvider,
   TooltipTrigger,
 } from "../ui/tooltip";
+import { useRouter } from "next/navigation";
 
 export interface PropertyFormData {
   _id?: string;
@@ -99,6 +100,8 @@ const PropertyForm = ({
   propertyId?: string;
 }) => {
   const isEdit = propertyId ? true : false;
+
+  const router = useRouter();
 
   const [images, setImages] = useState<string[]>([]);
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
@@ -502,6 +505,8 @@ const PropertyForm = ({
           reset();
           setSearchQuery("");
           setImages([]);
+          router.push("/properties");
+          
         },
         onError: (error) => {
           toast.error(error.message || "Something went wrong");
@@ -801,7 +806,7 @@ const PropertyForm = ({
               Monthly Rent (NRP.)
               <TooltipProvider>
                 <Tooltip>
-                  <TooltipTrigger>
+                  <TooltipTrigger type="button">
                     <Info size={20} />
                   </TooltipTrigger>
                   <TooltipContent>
@@ -829,11 +834,11 @@ const PropertyForm = ({
               Security Deposit (NRP.){" "}
               <TooltipProvider>
                 <Tooltip>
-                  <TooltipTrigger>
+                  <TooltipTrigger type="button">
                     <Info size={20} />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>Tenant must pay the amount before moving in.</p>
+                    <p>The security deposit will be refunded if the house is left in satisfactory condition</p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>
