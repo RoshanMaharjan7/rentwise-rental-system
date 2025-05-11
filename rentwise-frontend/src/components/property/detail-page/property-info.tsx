@@ -31,7 +31,7 @@ const PropertyInfo = ({ property }: { property: any }) => {
           {property.numBathrooms} {property.numBathrooms === 1 ? "Bathroom" : "Bathrooms"}
         </div>
         <div className="flex items-center">
-          <DollarSign className="mr-1 h-4 w-4" />${property.price}/month
+          <DollarSign className="mr-1 h-4 w-4" />NRP. {property.price}/month
         </div>
         <div className="flex items-center">
           <Info className="mr-1 h-4 w-4" />

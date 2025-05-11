@@ -500,6 +500,8 @@ const PropertyForm = ({
         onSuccess: () => {
           toast.success("Property created successfully");
           reset();
+          setSearchQuery("");
+          setImages([]);
         },
         onError: (error) => {
           toast.error(error.message || "Something went wrong");

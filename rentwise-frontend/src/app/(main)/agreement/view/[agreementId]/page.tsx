@@ -164,7 +164,7 @@ const ViewAgreementPage = () => {
                         </div>
                     </div>
 
-                    <div className="flex justify-center mt-6">
+                    {/* <div className="flex justify-center mt-6">
                         <Button 
                             variant="outline" 
                             className="gap-2"
@@ -173,7 +173,7 @@ const ViewAgreementPage = () => {
                             <Printer className="h-4 w-4" />
                             Print Agreement
                         </Button>
-                    </div>
+                    </div> */}
                 </CardContent>
             </Card>
         </div>
