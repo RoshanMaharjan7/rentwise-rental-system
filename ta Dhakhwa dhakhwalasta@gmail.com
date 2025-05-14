@@ -1,0 +1,251 @@
+[33mcommit a52a67d4f9e8c7b50c3568e27118cd84061b3c77[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: unknown <jasondhakhwa19@gmail.com>
+Date:   Wed May 14 13:59:05 2025 +0545
+
+    Tab to manage queries added.
+
+[33mcommit 264a35c4f91209b0b3fe3fe27c1a0dbc938e0f3c[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sun May 11 10:06:12 2025 +0545
+
+    Update: fixes
+
+[33mcommit 457adf7e3e96521429448dd0fd688afdc636bfcf[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sun May 11 09:27:51 2025 +0545
+
+    Minor fixes
+
+[33mcommit bcde9636d85fe6a04dc6435e61d4e819c56c0b9e[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 22:59:14 2025 +0545
+
+    fix: minor fix
+
+[33mcommit b17fdd37f61fdf0e3f035fc52efa79784d0f3fd3[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 22:46:29 2025 +0545
+
+    Fix: BUild fix
+
+[33mcommit 44877e74f874d930935c5aed88f7b784cac09d10[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 22:30:49 2025 +0545
+
+    Fix: Minor fixes
+
+[33mcommit 96481236d0a97b098550ef327b96c5744afaf014[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 22:30:29 2025 +0545
+
+    Fix: minor bug fixes
+
+[33mcommit 3e5e3d83d3c792e69b986b6d3bab569de69a5bae[m
+Merge: 07dda29 da6bd94
+Author: Roshan Maharjan <143061688+RoshanMaharjan7@users.noreply.github.com>
+Date:   Sat May 10 20:27:18 2025 +0545
+
+    Merge pull request #29 from RoshanMaharjan7/payments/roshan
+    
+    Payments Backend and Frontend
+
+[33mcommit da6bd9493ba0daab4df7381e1bb878b16be28b82[m[33m ([m[1;31morigin/payments/roshan[m[33m)[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 20:21:34 2025 +0545
+
+    Update: Payment Frontend created and simulated Payments
+
+[33mcommit 37a1f0595637e251f915522843913fd6a58ab8af[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 20:20:47 2025 +0545
+
+    Update: Created Payment Api
+
+[33mcommit 07dda297c3b62a385bc08c38df4708ab04c3f06c[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 19:06:10 2025 +0545
+
+    Minor changes
+
+[33mcommit 3ed013f666c936a2ffb8031b53f835f528a768e3[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 18:42:06 2025 +0545
+
+    Update: Added Agreement for admin and minor bug fixes
+
+[33mcommit 00a2417f652353930b9c681b3f562339d87044a3[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 18:40:25 2025 +0545
+
+    Update: Added Agreement for admin and minor bug fixes
+
+[33mcommit 4dcd824f0029f3c9fef54f9b556a5b9676729d5e[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 16:53:16 2025 +0545
+
+    minor fix
+
+[33mcommit 89c0771affe748d04c6dbcbfcedd7101029a9a7b[m
+Merge: 1484573 360a104
+Author: Roshan Maharjan <143061688+RoshanMaharjan7@users.noreply.github.com>
+Date:   Sat May 10 16:40:34 2025 +0545
+
+    Merge pull request #28 from RoshanMaharjan7/agreement
+    
+    Agreement backend and frontend for creating and viewing completed
+
+[33mcommit 360a10412babbb522ebff66fbee9839b2322696c[m[33m ([m[1;31morigin/agreement[m[33m)[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 10 16:37:08 2025 +0545
+
+    Update: Create agreement and OTP for login and other minor bug fixed
+
+[33mcommit 731038331cc79ffeec25a11a123e708aad30e5d3[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Thu May 8 13:27:36 2025 +0545
+
+    Update: Agreement Backend Routes Created
+
+[33mcommit 13fac9ad0dcf6c1804e7f58926d4e61e6d1f29ad[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Wed May 7 22:24:02 2025 +0545
+
+    Update: Created Backend for the agreement
+
+[33mcommit e99bb6b12a4ee7f2a2826e07a07df9955ce7d103[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Wed May 7 22:23:29 2025 +0545
+
+    Update: Agreement Form Created
+
+[33mcommit 14845737d01e6209e0c6bc502c90a9a49c8ecac6[m
+Merge: 0b0d902 5e6b4e5
+Author: Roshan Maharjan <143061688+RoshanMaharjan7@users.noreply.github.com>
+Date:   Sat May 3 22:56:21 2025 +0545
+
+    Merge pull request #26 from RoshanMaharjan7/map/roshan
+    
+    Map/roshan
+
+[33mcommit 5e6b4e53a611108e8ca9f65ea55393b9ef0009e2[m[33m ([m[1;31morigin/map/roshan[m[33m)[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 3 22:56:27 2025 +0545
+
+    Update: Tooltips added
+
+[33mcommit eeccf2373820094f4c4da7918b108265e5f8f496[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 3 22:01:09 2025 +0545
+
+    Update: Currency and checkbox update
+
+[33mcommit 1a65ee7be3b838c2d805b22868fbfbaf5f5254d7[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat May 3 21:30:54 2025 +0545
+
+    Queries in admin completed
+
+[33mcommit 8c4ea8ac4f2e0b00d33dd624794fb500d14c5767[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Fri May 2 20:38:51 2025 +0545
+
+    Users admin added and fixed build error in map
+
+[33mcommit 0b0d902e54bc865c15e04d711e7ad03bd7972267[m
+Merge: 52477b1 1326962
+Author: Roshan Maharjan <143061688+RoshanMaharjan7@users.noreply.github.com>
+Date:   Fri May 2 20:22:09 2025 +0545
+
+    Merge pull request #25 from RoshanMaharjan7/map/roshan
+    
+    Map/roshan
+
+[33mcommit 1326962131bcf1493483f4da79d6e995cd4c7ff5[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Thu May 1 22:23:59 2025 +0545
+
+    Update: Minor profile fix
+
+[33mcommit 14d8b3d5ff8c67cd06c7b881b45c4fc0afa244f5[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Thu May 1 22:19:09 2025 +0545
+
+    Update: New map location added in the form
+
+[33mcommit 52477b1cecf4bfe4c06697cc113b76fc2ef5c7a5[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sun Apr 6 09:27:57 2025 +0545
+
+    Minor build fixes
+
+[33mcommit a137eed67700f8821291a747b91563401af63f23[m
+Merge: 4413ece 246e22c
+Author: Roshan Maharjan <143061688+RoshanMaharjan7@users.noreply.github.com>
+Date:   Sat Apr 5 21:06:39 2025 +0545
+
+    Merge pull request #22 from RoshanMaharjan7/profile-roshan
+    
+    Profile roshan PR reviewed and verified
+
+[33mcommit 246e22ca66412c595c358ab74bfeb97a5b4d1cf1[m[33m ([m[1;31morigin/profile-roshan[m[33m)[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat Apr 5 21:05:16 2025 +0545
+
+    Minor fix
+
+[33mcommit 717ed8327da67282f10d1a6897266fbcb03129f7[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat Apr 5 21:00:27 2025 +0545
+
+    Update: Appointment page added
+
+[33mcommit d883ac490aa3ca367967d6147bffc11b99f03881[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat Apr 5 20:30:45 2025 +0545
+
+    Update: Page to view and cancel bookings done
+
+[33mcommit 107ba1b436be5e91b2fe8d24b38d3978bfd19051[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat Apr 5 19:36:07 2025 +0545
+
+    Fix: Minor bug fixes
+
+[33mcommit a6017afd42c4fae4774ab2f0bb2bdda4964caef9[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat Apr 5 17:40:55 2025 +0545
+
+    update: Property delete feature added
+
+[33mcommit 1466a1483300040349c9d082bf67492cf4b046fd[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat Apr 5 17:40:39 2025 +0545
+
+    Update: My property view page done
+
+[33mcommit 20f677e2dc8b7d1341ca16dbfc70ad3aca7f4bf2[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat Apr 5 16:00:10 2025 +0545
+
+    Update: Edit Profile Completed
+
+[33mcommit 1636b713276142dd8658e5f177214482c01c0b65[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat Apr 5 13:38:01 2025 +0545
+
+    Profile page created
+
+[33mcommit 3edf62577a952aeff72aa44a807ae40c047fddd1[m
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat Apr 5 13:13:39 2025 +0545
+
+    User context created to store user datag
+
+[33mcommit 1522147b0065cdd777caca2b59fa621ae376045d[m
+Merge: 9cce54b 4413ece
+Author: Roshan Maharjan <roshanmaharjan678@gmail.com>
+Date:   Sat Apr 5 12:23:20 2025 +0545
+
+    Merge remote-tracking branch 'origin/main' into profile-roshan
+
+[33mcommit 9cce54b14a06d4821d8598616869

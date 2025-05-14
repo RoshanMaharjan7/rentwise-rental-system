@@ -1,10 +1,14 @@
 "use client";
 
+// Import hooks to fetch and update agreement data
 import {
   useGetAllAgreements,
   useUpdateAgreementStatus,
 } from "@/services/api/agreementApi";
+
 import React, { useState } from "react";
+
+// Import table components
 import {
   Table,
   TableBody,
@@ -13,14 +17,19 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+
+// Import dialog components for modal popup
 import {
   Dialog,
   DialogContent,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+
 import { Button } from "@/components/ui/button";
-import { format, set } from "date-fns";
+import { format } from "date-fns";
+
+// Card and UI components
 import {
   Card,
   CardContent,
@@ -34,13 +43,23 @@ import toast from "react-hot-toast";
 import { useQueryClient } from "@tanstack/react-query";
 
 const AgreementPage = () => {
+  // Fetch all agreements
   const { data: agreementList, isLoading } = useGetAllAgreements();
+
+  // Mutation hook to update agreement status
   const { mutate: updateAgreementStatus } = useUpdateAgreementStatus();
+
+  // State to track selected agreement for viewing
   const [selectedAgreement, setSelectedAgreement] = useState<any>(null);
+
+  // Controls dialog (modal) visibility
   const [isDialogOpen, setIsDialogOpen] = useState(false);
+
+  // Query client to refresh agreement list on mutation
   const queryClient = useQueryClient();
   const agreements = agreementList?.agreements;
 
+  // Function to update agreement status
   const handleStatusUpdate = (
     agreementId: string,
     status: "verified" | "rejected"
@@ -54,6 +73,7 @@ const AgreementPage = () => {
               status === "verified" ? "verified" : "rejected"
             } successfully`
           );
+          // Refetch agreements after update
           queryClient.invalidateQueries({
             queryKey: ["agreements"],
           });
@@ -70,16 +90,19 @@ const AgreementPage = () => {
     );
   };
 
+  // Show loading while fetching data
   if (isLoading) {
     return <div>Loading...</div>;
   }
 
   return (
     <div className="p-6 space-y-6 font-poppins">
-       <div className="flex justify-between items-center">
+      {/* Page title */}
+      <div className="flex justify-between items-center">
         <h1 className="font-poppins font-semibold text-4xl">Agreements</h1>
       </div>
 
+      {/* Agreement list table */}
       <Table className="bg-white rounded-lg shadow-md overflow-hidden">
         <TableHeader className="bg-theme text-white hover:bg-theme">
           <TableRow>
@@ -92,6 +115,7 @@ const AgreementPage = () => {
           </TableRow>
         </TableHeader>
         <TableBody>
+          {/* Render each agreement in table */}
           {agreements?.map((agreement: any) => (
             <TableRow key={agreement._id}>
               <TableCell>{agreement.tenantName}</TableCell>
@@ -101,6 +125,7 @@ const AgreementPage = () => {
                 {format(new Date(agreement.leaseStartDate), "PPP")}
               </TableCell>
               <TableCell>
+                {/* Status badge with color */}
                 <span
                   className={cn(
                     "capitalize px-3 py-1 rounded-full text-sm",
@@ -117,6 +142,7 @@ const AgreementPage = () => {
                 </span>
               </TableCell>
               <TableCell>
+                {/* View button to open dialog */}
                 <Button
                   variant="outline"
                   size="sm"
@@ -133,6 +159,7 @@ const AgreementPage = () => {
         </TableBody>
       </Table>
 
+      {/* Dialog to show detailed agreement info */}
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
         <DialogContent className="max-w-[800px] min-w-[800px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
@@ -141,6 +168,7 @@ const AgreementPage = () => {
 
           {selectedAgreement && (
             <Card className="relative">
+              {/* Status badge in top-right */}
               <span
                 className={cn(
                   "absolute top-4 right-4 capitalize",
@@ -156,6 +184,7 @@ const AgreementPage = () => {
               >
                 {selectedAgreement.status}
               </span>
+
               <CardHeader>
                 <CardTitle className="text-3xl">
                   Land Rental Agreement
@@ -164,10 +193,13 @@ const AgreementPage = () => {
                   View the complete land rental agreement details
                 </CardDescription>
               </CardHeader>
+
               <CardContent className="space-y-8">
+                {/* Parties involved section */}
                 <div className="space-y-4">
                   <h2 className="text-xl font-semibold">Parties</h2>
                   <div className="grid md:grid-cols-2 gap-6">
+                    {/* Landlord info */}
                     <div className="space-y-4">
                       <div>
                         <h3 className="font-medium mb-2">Landlord Details</h3>
@@ -181,6 +213,8 @@ const AgreementPage = () => {
                         </p>
                       </div>
                     </div>
+
+                    {/* Tenant info */}
                     <div className="space-y-4">
                       <div>
                         <h3 className="font-medium mb-2">Tenant Details</h3>
@@ -199,6 +233,7 @@ const AgreementPage = () => {
 
                 <Separator />
 
+                {/* Property details */}
                 <div className="space-y-4">
                   <h2 className="text-xl font-semibold">Property Details</h2>
                   <div>
@@ -215,6 +250,7 @@ const AgreementPage = () => {
 
                 <Separator />
 
+                {/* Lease terms */}
                 <div className="space-y-4">
                   <h2 className="text-xl font-semibold">Lease Terms</h2>
                   <div className="grid md:grid-cols-2 gap-6">
@@ -240,7 +276,8 @@ const AgreementPage = () => {
                         {selectedAgreement.monthlyRent}
                       </p>
                       <p>
-                        <span className="font-medium">Security Deposit:</span> NRP.
+                        <span className="font-medium">Security Deposit:</span>{" "}
+                        NRP.
                         {selectedAgreement.securityDeposit}
                       </p>
                     </div>
@@ -249,6 +286,7 @@ const AgreementPage = () => {
 
                 <Separator />
 
+                {/* Signatures */}
                 <div className="space-y-4">
                   <h2 className="text-xl font-semibold">Signatures</h2>
                   <div className="grid md:grid-cols-2 gap-6">
@@ -275,6 +313,7 @@ const AgreementPage = () => {
                   </div>
                 </div>
 
+                {/* Action buttons shown only if pending */}
                 {selectedAgreement.status === "pending" && (
                   <div className="flex justify-end gap-4 mt-6">
                     <Button
