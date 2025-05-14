@@ -7,6 +7,7 @@ import PropertyList from "@/components/property/property-list";
 import SearchSection from "@/components/property/SearchSection";
 import { useGetProperties } from "@/services/api/propertyApi";
 
+// Mock properties data for demonstration purposes
 const mockProperties = [
   {
     id: 1,
@@ -42,12 +43,14 @@ const mockProperties = [
     available: true,
     dateAdded: "2023-11-10",
   },
-  // ... add the rest of the properties
+  // Additional properties can be added here
 ];
 
 const PropertyPage = () => {
+  // Fetch search parameters from the URL (query string)
   const searchParams = useSearchParams();
 
+  // State to manage filters based on URL search params
   const [filters, setFilters] = useState<Filters>({
     searchTerm: searchParams.get("searchTerm") || "",
     location: searchParams.get("location") || "",
@@ -56,11 +59,13 @@ const PropertyPage = () => {
     maxPrice: searchParams.get("maxPrice") || "",
     bedrooms: searchParams.get("bedrooms") || "",
     bathrooms: searchParams.get("bathrooms") || "",
-    selectedAmenities: [],
+    selectedAmenities: [], // Initially no amenities selected
   });
 
+  // State to manage the sorting option (e.g., grid view or list view)
   const [sortOption, setSortOption] = useState<string>("grid");
 
+  // Update the filters state when searchParams change (i.e., URL changes)
   useEffect(() => {
     setFilters({
       searchTerm: searchParams.get("searchTerm") || "",
@@ -74,28 +79,36 @@ const PropertyPage = () => {
     });
   }, [searchParams]);
 
+  // Fetch properties using filters
   const { data: properties, isLoading, error } = useGetProperties({ filters });
 
+  // Log properties when fetched for debugging purposes
   useEffect(() => {
     console.log("properties", properties);
   }, [properties]);
 
   return (
     <main className="max-w-[1400px] px-4 sm:px-8 py-8 mx-auto font-poppins">
+      {/* SearchSection component to manage user input for filters */}
       <SearchSection filters={filters} setFilters={setFilters} />
+
       <section className="flex flex-col lg:flex-row gap-6 py-10">
+        {/* SearchFilters component to display filter options */}
         <SearchFilters filters={filters} setFilters={setFilters} />
+
+        {/* PropertyList component to display the list of filtered properties */}
         <PropertyList
-          properties={properties?.data?.properties || []}
-          sortOption={sortOption}
-          setSortOption={setSortOption}
-          isLoading={isLoading}
+          properties={properties?.data?.properties || []} // Pass filtered properties
+          sortOption={sortOption} // Pass current sort option
+          setSortOption={setSortOption} // Set sort option handler
+          isLoading={isLoading} // Pass loading state
         />
       </section>
     </main>
   );
 };
 
+// PropertyPageWithSuspense component to handle async data loading with fallback UI
 const PropertyPageWithSuspense = () => {
   return (
     <Suspense fallback={<div>Loading...</div>}>
