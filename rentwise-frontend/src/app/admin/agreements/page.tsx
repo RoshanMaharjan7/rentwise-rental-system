@@ -142,7 +142,7 @@ const AgreementPage = () => {
                 </span>
               </TableCell>
               <TableCell>
-                {/* View button to open dialog */}
+                {/* View button that open dialog */}
                 <Button
                   variant="outline"
                   size="sm"
