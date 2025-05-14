@@ -17,7 +17,7 @@ const PropertiesPage = () => {
         <h1 className="font-poppins font-semibold text-4xl">Properties</h1>
       </div>
 
-      {/* Property list rendering */}
+      {/*Property list rendering */}
       <div className="space-y-4">
         {propertyList?.data?.properties?.map((property: any) => (
           // Render each property using a custom card component
