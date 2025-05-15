@@ -35,7 +35,8 @@ const LoginForm = () => {
         router.push(`/auth/verify-otp?email=${data.email}`);
       },
       onError: (error) => {
-        toast.error("Invalid credentials");
+        toast.error((error as any)?.response?.data?.message || "Something went wrong. Please try again");
+        
       },
     });
   };

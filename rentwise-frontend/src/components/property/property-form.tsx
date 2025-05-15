@@ -145,7 +145,7 @@ const PropertyForm = ({
     formState: { errors },
     setValue,
     watch,
-    reset
+    reset,
   } = useForm<PropertyFormData>();
 
   // Custom marker icon
@@ -330,7 +330,7 @@ const PropertyForm = ({
       setSelectedAmenities(property?.data?.amenities);
       setImages(property?.data?.images);
       setLocationSearch(property?.data?.location?.title);
-      setSearchQuery(property?.data?.location?.title)
+      setSearchQuery(property?.data?.location?.title);
       if (property?.data?.location?.lat && property?.data?.location?.lng) {
         setSelectedLocation([
           property.data.location.lat,
@@ -388,33 +388,51 @@ const PropertyForm = ({
 
   const handleImageUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
-    if (files) {
-      const newImages = await Promise.all(
-        Array.from(files).map(async (file) => {
-          return new Promise<string>((resolve, reject) => {
+    if (!files) return;
+
+    const validImageTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/gif",
+      "image/webp",
+    ];
+
+    const imageFiles = Array.from(files).filter((file) => {
+      if (!validImageTypes.includes(file.type)) {
+        toast.error(`${file.name} is not a valid image file`);
+        return false;
+      }
+      return true;
+    });
+
+    if (imageFiles.length === 0) return;
+
+    const newImages = await Promise.all(
+      imageFiles.map(
+        (file) =>
+          new Promise<string>((resolve, reject) => {
             uploadImage(
               { file },
               {
                 onSuccess: (data: any) => {
-                  resolve(data.secure_url);// Resolving with the image URL
+                  resolve(data.secure_url); // Resolving with the image URL
                 },
                 onError: (error: any) => {
                   toast.error(error.message || "Something went wrong");
-                  reject(); // Rejecting in case of error
+                  reject();
                 },
               }
             );
-          });
-        })
-      );
+          })
+      )
+    );
 
-      // Only update images with the valid URLs
-      setImages((prev) => [...prev, ...newImages]);
-      setValue(
-        "images",
-        Array.from(files).map((file) => file.name)
-      );
-    }
+    // Only update images with the valid URLs
+    setImages((prev) => [...prev, ...newImages]);
+    setValue(
+      "images",
+      imageFiles.map((file) => file.name)
+    );
   };
 
   const removeImage = (index: number) => {
@@ -506,7 +524,6 @@ const PropertyForm = ({
           setSearchQuery("");
           setImages([]);
           router.push("/properties");
-          
         },
         onError: (error) => {
           toast.error(error.message || "Something went wrong");
@@ -635,7 +652,7 @@ const PropertyForm = ({
               <MapContainer
                 center={selectedLocation || KATHMANDU_COORDS}
                 zoom={13}
-                style={{ height: "100%", width: "100%", zIndex:10 }}
+                style={{ height: "100%", width: "100%", zIndex: 10 }}
                 ref={mapRef}
               >
                 <TileLayer
@@ -696,7 +713,7 @@ const PropertyForm = ({
           <div className="space-y-2">
             <Label htmlFor="hallways">Hallways</Label>
             <Select
-            defaultValue={watch("numHallways")?.toString()}
+              defaultValue={watch("numHallways")?.toString()}
               value={watch("numHallways")?.toString()}
               onValueChange={(value) =>
                 setValue("numHallways", parseInt(value))
@@ -838,7 +855,10 @@ const PropertyForm = ({
                     <Info size={20} />
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>The security deposit will be refunded if the house is left in satisfactory condition</p>
+                    <p>
+                      The security deposit will be refunded if the house is left
+                      in satisfactory condition
+                    </p>
                   </TooltipContent>
                 </Tooltip>
               </TooltipProvider>

@@ -162,7 +162,7 @@ const register = async (req, res) => {
     if (!username || !email || !phone || !password) {
       return res
         .status(StatusCodes.BAD_REQUEST)
-        .json({ error: "Please fill in all fields" });
+        .json({ success: false, message: "Please fill in all fields" });
     }
 
     const userFound = await userModel.findOne({ email });
@@ -170,7 +170,7 @@ const register = async (req, res) => {
     if (userFound && userFound.isVerified) {
       return res
         .status(StatusCodes.FORBIDDEN)
-        .json({ error: "User already exists" });
+        .json({ success: false, message: "User with the email already exists" });
     } else {
       await userModel.deleteMany({ email });
     }
@@ -356,7 +356,7 @@ const login = async (req, res) => {
     if (!email || !password) {
       return res
         .status(StatusCodes.BAD_REQUEST)
-        .json({ error: "Please fill in all fields" });
+        .json({success: false,  message: "Please fill in all fields" });
     }
 
     const OTP = generateOTP();
@@ -366,13 +366,13 @@ const login = async (req, res) => {
     if (!userFound) {
       return res
         .status(StatusCodes.NOT_FOUND)
-        .json({ error: "User not found" });
+        .json({ success: false, message: "User not found" });
     }
 
     if (!userFound.isVerified) {
       return res
         .status(StatusCodes.UNAUTHORIZED)
-        .json({ error: "User not verified" });
+        .json({success: false, message: "User not verified" });
     }
 
     const passwordMatch = await bcrypt.compare(password, userFound.password);
@@ -380,7 +380,7 @@ const login = async (req, res) => {
     if (!passwordMatch) {
       return res
         .status(StatusCodes.UNAUTHORIZED)
-        .json({ error: "Invalid credentials" });
+        .json({ success: false, message: "Invalid credentials" });
     }
 
     await sendOTPEmail(userFound.email, userFound.username, OTP);

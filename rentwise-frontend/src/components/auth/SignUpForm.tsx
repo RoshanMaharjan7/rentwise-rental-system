@@ -50,7 +50,7 @@ const SignUpForm = () => {
         router.push(`/auth/verify-otp?email=${data.email}`);
       },
       onError: (error) => {
-        toast.error("Something went wrong. Please try again.");
+        toast.error((error as any)?.response?.data?.message || "Something went wrong. Please try again");
       },
     });
   };
