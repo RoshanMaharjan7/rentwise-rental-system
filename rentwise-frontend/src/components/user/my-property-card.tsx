@@ -29,7 +29,7 @@ const MyPropertyCard = ({ property }: any) => {
               {property.type.charAt(0).toUpperCase() + property.type.slice(1)}
             </Badge>
             <span className="text-lg font-bold text-primary">
-              NRP. {property.price}/month
+              NPR. {property.price}/month
             </span>
           </div>
           <Link href={`/properties/${property._id}`}>

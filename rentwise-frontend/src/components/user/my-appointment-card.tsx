@@ -114,11 +114,11 @@ const AppointmentCard = ({
             <Ellipsis />
           </DropdownMenuTrigger>
           <DropdownMenuContent className="font-poppins font-medium">
-            <DropdownMenuItem className="hover:cursor-pointer">
+            {/* <DropdownMenuItem className="hover:cursor-pointer">
               <Clock4 color="black" />
               Reschedule
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
+            <DropdownMenuSeparator /> */}
             <DropdownMenuItem
               onClick={() => handleStatusChange("approved")}
               className="hover:cursor-pointer"

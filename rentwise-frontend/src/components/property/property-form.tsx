@@ -733,7 +733,7 @@ const PropertyForm = ({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="bathrooms">Bathrooms</Label>
+            <Label htmlFor="bathrooms">Kitchens</Label>
             <Select
               defaultValue={watch("numBathrooms")?.toString()}
               value={watch("numBathrooms")?.toString()}
@@ -820,7 +820,7 @@ const PropertyForm = ({
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-2">
             <Label htmlFor="rent">
-              Monthly Rent (NRP.)
+              Monthly Rent (NPR.)
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger type="button">
@@ -848,7 +848,7 @@ const PropertyForm = ({
 
           <div className="space-y-2">
             <Label htmlFor="deposit">
-              Security Deposit (NRP.){" "}
+              Security Deposit (NPR.){" "}
               <TooltipProvider>
                 <Tooltip>
                   <TooltipTrigger type="button">

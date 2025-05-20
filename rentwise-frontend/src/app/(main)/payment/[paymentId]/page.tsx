@@ -106,13 +106,13 @@ const PaymentPage = () => {
               <div>
                 <p className="text-sm text-gray-500">Rent Amount</p>
                 <p className="font-medium text-gray-800">
-                  NRP. {paymentData?.price}
+                  NPR. {paymentData?.price}
                 </p>
               </div>
               <div>
                 <p className="text-sm text-gray-500">Security Deposit</p>
                 <p className="font-medium text-gray-800">
-                  NRP. {paymentData?.securityDeposit}
+                  NPR. {paymentData?.securityDeposit}
                 </p>
               </div>
             </div>
@@ -120,7 +120,7 @@ const PaymentPage = () => {
               <div className="flex justify-between items-center">
                 <p className="text-lg font-medium text-gray-800">Total Amount</p>
                 <p className="text-2xl font-bold text-theme">
-                  NRP. {paymentData?.price + paymentData?.securityDeposit}
+                  NPR. {paymentData?.price + paymentData?.securityDeposit}
                 </p>
               </div>
             </div>

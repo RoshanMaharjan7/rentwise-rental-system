@@ -1,7 +1,7 @@
 "use client"
 
 import { Badge } from "@/components/ui/badge"
-import { Building, Calendar, DollarSign, Heart, Home, Info, MapPin, Share } from "lucide-react"
+import { Building, Calendar, DollarSign, Heart, Home, IndianRupee, Info, MapPin, Share } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 // PropertyInfo component is used to display the property information on the detail page
@@ -28,10 +28,10 @@ const PropertyInfo = ({ property }: { property: any }) => {
         </div>
         <div className="flex items-center">
           <Building className="mr-1 h-4 w-4" />
-          {property.numBathrooms} {property.numBathrooms === 1 ? "Bathroom" : "Bathrooms"}
+          {property.numBathrooms} {property.numBathrooms === 1 ? "Kitchen" : "Kitchens"}
         </div>
         <div className="flex items-center">
-          <DollarSign className="mr-1 h-4 w-4" />NRP. {property.price}/month
+          <IndianRupee className="mr-1 h-4 w-4" />NPR. {property.price}/month
         </div>
         <div className="flex items-center">
           <Info className="mr-1 h-4 w-4" />

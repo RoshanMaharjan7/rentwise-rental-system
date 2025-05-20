@@ -272,12 +272,12 @@ const AgreementPage = () => {
                     </div>
                     <div>
                       <p>
-                        <span className="font-medium">Monthly Rent:</span> NRP.
+                        <span className="font-medium">Monthly Rent:</span> NPR.
                         {selectedAgreement.monthlyRent}
                       </p>
                       <p>
                         <span className="font-medium">Security Deposit:</span>{" "}
-                        NRP.
+                        NPR.
                         {selectedAgreement.securityDeposit}
                       </p>
                     </div>

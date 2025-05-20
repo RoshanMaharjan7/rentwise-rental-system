@@ -95,12 +95,12 @@ const BookingCard = ({ booking, agreements }: { booking: Booking, agreements: [{
             <Ellipsis />
           </DropdownMenuTrigger>
           <DropdownMenuContent className="font-poppins font-medium">
-            <DropdownMenuItem className="hover:cursor-pointer">
+            {/* <DropdownMenuItem className="hover:cursor-pointer">
               <Clock4 color="black" />
               Reschedule
-            </DropdownMenuItem>
-           
-            <DropdownMenuSeparator />
+            </DropdownMenuItem> */}
+{/*            
+            <DropdownMenuSeparator /> */}
             <DropdownMenuItem onClick={handleCancelBooking} className="hover:cursor-pointer">
               <CircleX color="black" />
               Cancel

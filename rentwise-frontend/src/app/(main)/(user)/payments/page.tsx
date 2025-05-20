@@ -51,11 +51,11 @@ const PaymentsPage = () => {
                     <div className="space-y-2">
                         <div>
                             <p className="text-sm text-gray-500">Amount</p>
-                            <p className="text-lg font-semibold text-gray-800">NRP. {payment.price}</p>
+                            <p className="text-lg font-semibold text-gray-800">NPR. {payment.price}</p>
                         </div>
                         <div>
                             <p className="text-sm text-gray-500">Security Deposit</p>
-                            <p className="text-lg font-semibold text-gray-800">NRP. {payment.securityDeposit}</p>
+                            <p className="text-lg font-semibold text-gray-800">NPR. {payment.securityDeposit}</p>
                         </div>
                     </div>
                     <div className="space-y-2">
@@ -68,7 +68,7 @@ const PaymentsPage = () => {
                         <div>
                             <p className="text-sm text-gray-500">Total Amount</p>
                             <p className="text-lg font-bold text-theme">
-                                NRP. {payment.price + payment.securityDeposit}
+                                NPR. {payment.price + payment.securityDeposit}
                             </p>
                         </div>
                     </div>

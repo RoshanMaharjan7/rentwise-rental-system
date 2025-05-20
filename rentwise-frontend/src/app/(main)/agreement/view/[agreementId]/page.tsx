@@ -130,8 +130,8 @@ const ViewAgreementPage = () => {
                                 <p><span className="font-medium">End Date:</span> {format(new Date(agreement?.leaseEndDate), "PPP")}</p>
                             </div>
                             <div>
-                                <p><span className="font-medium">Monthly Rent:</span> NRP. {agreement?.monthlyRent}</p>
-                                <p><span className="font-medium">Security Deposit:</span> NRP. {agreement?.securityDeposit}</p>
+                                <p><span className="font-medium">Monthly Rent:</span> NPR. {agreement?.monthlyRent}</p>
+                                <p><span className="font-medium">Security Deposit:</span> NPR. {agreement?.securityDeposit}</p>
                             </div>
                         </div>
                     </div>

@@ -119,7 +119,7 @@ export function BookingCard({ property }: { property: any }) {
     <Card className="font-poppins">
       <CardHeader>
         <CardTitle className="text-2xl font-bold">
-          NRP. {property.price}
+          NPR. {property.price}
         </CardTitle>
         <CardDescription>per month</CardDescription>
       </CardHeader>
@@ -142,7 +142,7 @@ export function BookingCard({ property }: { property: any }) {
                 </Tooltip>
               </TooltipProvider>
             </span>
-            <span className="font-medium">NRP. {property.price}</span>
+            <span className="font-medium">NPR. {property.price}</span>
           </div>
         </div>
         {!isBookingAlreadyRequested ? (

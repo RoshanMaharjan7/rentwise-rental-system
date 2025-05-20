@@ -141,7 +141,7 @@ const SearchFilters = ({
             <div className="flex items-center justify-between">
               <Label>Price Range</Label>
               <span className="text-sm text-primary font-medium">
-                NRP. {filters.minPrice} - NRP. {filters.maxPrice}
+                NPR. {filters.minPrice} - NPR. {filters.maxPrice}
               </span>
             </div>
             {/* <Slider
@@ -204,7 +204,7 @@ const SearchFilters = ({
               </Select>
             </div>
             <div className="space-y-2">
-              <Label htmlFor="bathrooms">Bathrooms</Label>
+              <Label htmlFor="bathrooms">Kitchens</Label>
               <Select
                 value={filters.bathrooms}
                 onValueChange={(value) =>

@@ -66,7 +66,7 @@ const HeroFilters = () => {
         <div className="space-y-2">
           <label className="text-sm font-medium">Min Price</label>
           <input
-            placeholder="NRP. 0"
+            placeholder="NPR. 0"
             className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
             onChange={(e) =>
               setFilters({ ...filters, minPrice: e.target.value })
@@ -77,7 +77,7 @@ const HeroFilters = () => {
           <label className="text-sm font-medium">Max Price</label>
           <input
             type="number"
-            placeholder="NRP. 5000"
+            placeholder="NPR. 5000"
             className="w-full rounded-md border border-input bg-background px-3 py-2 text-sm"
             onChange={(e) =>
               setFilters({ ...filters, maxPrice: e.target.value })
