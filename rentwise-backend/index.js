@@ -16,6 +16,7 @@ const corsOption = {
       "http://localhost:5173",
       "http://localhost:5174",
       "https://rentwise-rental-system.vercel.app",
+      "https://www.roshanmaharjan7.com.np",
     ],
     Credential: true,
   };
